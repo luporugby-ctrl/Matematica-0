@@ -35,7 +35,7 @@ $$f(x) = \sum_{k=0}^{n} \frac{f^{(k)}(0)}{k!} x^k + o(x^n), \qquad x \to 0$$
 
 **Regola pratica:** tronca all'ordine minimo che ti fa comparire un termine diverso da zero dopo le cancellazioni. Se il primo tentativo produce $0/0$ ancora indeterminato, alza l'ordine di uno o due e ricalcola.
 
-**Attenzione al termine "principale":** se stai calcolando un limite del tipo $\frac{f(x)}{g(x)}$ e sia $f$ che $g$ iniziano con lo stesso ordine (es. entrambi partono da $x$), non basta il primo ordine: serve andare avanti finché numeratore e denominatore non si "distinguono".
+**Quando basta il primo termine:** se numeratore e denominatore sono ciascuno un pezzo solo, il primo termine decide già il limite: $\dfrac{\sin x}{x} \to 1$. Serve andare oltre quando i primi termini **si cancellano** in una somma o differenza: in $\dfrac{\sin x - x}{x^3}$ la $x$ sparisce, quindi si arriva al termine $-\dfrac{x^3}{6}$ e il limite è $-\dfrac{1}{6}$.
 
 ## 3. Le sostituzioni e composizioni
 
