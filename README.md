@@ -157,8 +157,8 @@ raggiungibile qualunque argomento sia selezionato. Contiene tre schede:
   `riferimenti/vocabolario.json`. Per aggiungere una voce basta una riga:
   `{ "termine": "...", "simbolo": "...", "significato": "...", "esempio": "..." }`
   (`simbolo` ed `esempio` sono facoltativi). La ricerca guarda anche dentro i significati.
-- **Teoremi**: i teoremi con nome proprio del corso (Weierstrass, Bolzano, Rolle, Lagrange,
-  de l'Hôpital, Rouché-Capelli...), con ipotesi e tesi separate e ricerca. Il contenuto sta in
+- **Teoremi**: i teoremi e i criteri del corso (Weierstrass, Rolle, Lagrange, de l'Hôpital,
+  criteri delle serie, Rouché-Capelli...), con ipotesi e tesi separate e ricerca. Il contenuto sta in
   `riferimenti/teoremi.json`. Per aggiungere una voce:
   `{ "nome": "...", "ipotesi": "...", "tesi": "...", "nota": "..." }`
   (`nota` e' facoltativa, utile per un errore tipico o un caso limite). La ricerca guarda anche

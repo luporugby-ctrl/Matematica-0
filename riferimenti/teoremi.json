@@ -1,10 +1,16 @@
 {
-  "nota": "Teoremi con nome proprio del corso. Ogni voce: nome, ipotesi, tesi, nota (opzionale). Aggiungi voci qui, l'app le carica da sola.",
+  "nota": "Teoremi e criteri del corso. Ogni voce: nome, ipotesi, tesi, nota (opzionale). Aggiungi voci qui, l'app le carica da sola.",
   "voci": [
     {
       "nome": "Teorema di unicità del limite",
       "ipotesi": "Una successione (o una funzione) ammette limite.",
       "tesi": "Il limite, se esiste, è unico."
+    },
+    {
+      "nome": "Limitatezza delle successioni convergenti",
+      "ipotesi": "$a_n$ converge.",
+      "tesi": "$a_n$ è limitata.",
+      "nota": "Si usa soprattutto al contrario: se una successione non è limitata, di sicuro non converge. Non vale il viceversa: $(-1)^n$ è limitata ma non converge."
     },
     {
       "nome": "Teorema della permanenza del segno",
@@ -16,6 +22,18 @@
       "ipotesi": "$a_n \\leq b_n \\leq c_n$ definitivamente, con $a_n \\to \\ell$ e $c_n \\to \\ell$.",
       "tesi": "Anche $b_n \\to \\ell$.",
       "nota": "Utile quando $b_n$ è difficile da trattare direttamente ma si lascia stringere tra due successioni note."
+    },
+    {
+      "nome": "Prodotto di limitata per infinitesima",
+      "ipotesi": "$a_n$ limitata e $b_n \\to 0$.",
+      "tesi": "$a_n \\cdot b_n \\to 0$.",
+      "nota": "Serve che $a_n$ sia limitata, non che abbia limite: per questo $\\dfrac{\\sin n}{n} \\to 0$."
+    },
+    {
+      "nome": "Teorema sulle successioni monotone",
+      "ipotesi": "$a_n$ monotona.",
+      "tesi": "$a_n$ ammette sempre limite. Se è anche limitata il limite è finito: l'estremo superiore se è crescente, l'estremo inferiore se è decrescente.",
+      "nota": "Dimostra che un limite esiste senza calcolarlo: è così che si definisce il numero $e$. Una successione monotona non è mai irregolare."
     },
     {
       "nome": "Teorema ponte",
@@ -33,6 +51,48 @@
       "ipotesi": "$a_n$ è una successione di Cauchy: $\\forall \\varepsilon > 0\\, \\exists n_0 : |a_j - a_k| < \\varepsilon\\ \\forall j,k > n_0$.",
       "tesi": "In $\\mathbb{R}$, $a_n$ è di Cauchy se e solo se è convergente.",
       "nota": "Una successione limitata ma non convergente non è mai di Cauchy: la limitatezza da sola garantisce solo una sottosuccessione convergente (Bolzano-Weierstrass)."
+    },
+    {
+      "nome": "Condizione necessaria di convergenza di una serie",
+      "ipotesi": "$\\sum a_n$ converge.",
+      "tesi": "$a_n \\to 0$.",
+      "nota": "È necessaria, non sufficiente: la serie armonica $\\sum \\dfrac{1}{n}$ ha il termine che tende a zero e diverge lo stesso. Si usa per scartare: se $a_n$ non tende a zero, la serie non converge."
+    },
+    {
+      "nome": "Criterio del confronto (serie)",
+      "ipotesi": "$0 \\leq a_n \\leq b_n$ definitivamente.",
+      "tesi": "Se $\\sum b_n$ converge, converge anche $\\sum a_n$. Se $\\sum a_n$ diverge, diverge anche $\\sum b_n$.",
+      "nota": "Attenzione al verso: se converge la più piccola, o diverge la più grande, sull'altra non sai nulla."
+    },
+    {
+      "nome": "Criterio del confronto asintotico (serie)",
+      "ipotesi": "$a_n, b_n > 0$ e $\\lim \\dfrac{a_n}{b_n} = L$ con $0 < L < +\\infty$.",
+      "tesi": "Le due serie hanno lo stesso carattere: convergono entrambe o divergono entrambe.",
+      "nota": "Di solito si confronta con $\\sum \\dfrac{1}{n^p}$, che converge se $p > 1$ e diverge se $p \\leq 1$."
+    },
+    {
+      "nome": "Criterio del rapporto (serie)",
+      "ipotesi": "$a_n > 0$ e $\\lim \\dfrac{a_{n+1}}{a_n} = L$.",
+      "tesi": "Se $L < 1$ la serie converge, se $L > 1$ diverge.",
+      "nota": "Se $L = 1$ non dice nulla: cambia criterio. Succede sempre con $\\sum \\dfrac{1}{n^p}$. È comodo con fattoriali ed esponenziali."
+    },
+    {
+      "nome": "Criterio della radice (serie)",
+      "ipotesi": "$a_n \\geq 0$ e $\\lim \\sqrt[n]{a_n} = L$.",
+      "tesi": "Se $L < 1$ la serie converge, se $L > 1$ diverge.",
+      "nota": "Anche qui $L = 1$ non conclude. È comodo quando tutto il termine è elevato alla $n$."
+    },
+    {
+      "nome": "Criterio di Leibniz",
+      "ipotesi": "Serie a segni alterni $\\sum (-1)^n a_n$ con $a_n \\geq 0$, $a_n$ decrescente e $a_n \\to 0$.",
+      "tesi": "La serie converge.",
+      "nota": "Servono tutte le ipotesi: se $a_n$ tende a zero ma non è decrescente (almeno da un certo punto in poi), il criterio non si applica."
+    },
+    {
+      "nome": "Convergenza assoluta (serie)",
+      "ipotesi": "$\\sum \\lvert a_n \\rvert$ converge.",
+      "tesi": "$\\sum a_n$ converge.",
+      "nota": "Non vale il viceversa: $\\sum \\dfrac{(-1)^n}{n}$ converge per Leibniz ma non assolutamente. Si dice che converge semplicemente."
     },
     {
       "nome": "Teorema degli zeri",
@@ -57,6 +117,12 @@
       "tesi": "$f$ è continua se e solo se $f([a,b])$ è l'intervallo di estremi $f(a)$ e $f(b)$. Se inoltre $f$ è continua e strettamente monotona, allora è invertibile e $f^{-1}$ è anch'essa continua."
     },
     {
+      "nome": "Derivabilità implica continuità",
+      "ipotesi": "$f$ derivabile in $x_0$.",
+      "tesi": "$f$ è continua in $x_0$.",
+      "nota": "Non vale il viceversa: $\\lvert x \\rvert$ è continua in $0$ ma non derivabile. Se invece $f$ ha un salto in un punto, lì non può essere derivabile."
+    },
+    {
       "nome": "Teorema di Fermat",
       "ipotesi": "$f$ definita in $[a,b]$, $x_0 \\in (a,b)$ punto di massimo o minimo relativo, $f$ derivabile in $x_0$.",
       "tesi": "$f'(x_0) = 0$.",
@@ -72,6 +138,12 @@
       "ipotesi": "$f$ continua in $[a,b]$, derivabile in $(a,b)$.",
       "tesi": "Esiste $x_0 \\in (a,b)$ tale che $f'(x_0) = \\dfrac{f(b)-f(a)}{b-a}$.",
       "nota": "Rolle è il caso particolare di Lagrange in cui $f(a)=f(b)$, cioè la secante è orizzontale."
+    },
+    {
+      "nome": "Criterio di monotonia",
+      "ipotesi": "$f$ derivabile su un intervallo $I$.",
+      "tesi": "Se $f' > 0$ su $I$, $f$ è strettamente crescente. Se $f' < 0$, è strettamente decrescente. Se $f' = 0$ su tutto $I$, è costante.",
+      "nota": "Vale su un intervallo: $\\dfrac{1}{x}$ ha derivata sempre negativa ma non è decrescente su tutto il dominio, che è spezzato in due."
     },
     {
       "nome": "Teorema di Cauchy (valor medio generalizzato)",
@@ -95,6 +167,18 @@
       "nome": "Teorema di Heine-Cantor",
       "ipotesi": "$f$ continua su un intervallo chiuso e limitato $[a,b]$.",
       "tesi": "$f$ è uniformemente continua in $[a,b]$: il $\\delta$ della continuità si può scegliere uguale per tutto l'intervallo, non solo punto per punto."
+    },
+    {
+      "nome": "Integrabilità delle funzioni continue",
+      "ipotesi": "$f$ continua su $[a,b]$.",
+      "tesi": "$f$ è integrabile secondo Riemann su $[a,b]$.",
+      "nota": "La continuità basta ma non è necessaria: anche una funzione limitata con un numero finito di discontinuità è integrabile."
+    },
+    {
+      "nome": "Teorema della media integrale",
+      "ipotesi": "$f$ continua su $[a,b]$.",
+      "tesi": "Esiste $x_0 \\in [a,b]$ tale che $\\displaystyle\\int_a^b f(x)\\,dx = f(x_0)(b-a)$.",
+      "nota": "Senza continuità il valore medio può non essere assunto in nessun punto."
     },
     {
       "nome": "Teorema Fondamentale del Calcolo Integrale",

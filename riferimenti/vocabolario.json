@@ -2,6 +2,11 @@
   "nota": "Vocabolario del corso. Ogni voce: termine, simbolo (opzionale), significato, esempio (opzionale). Aggiungi voci qui, l'app le carica da sola.",
   "voci": [
     {
+      "termine": "Angoli associati",
+      "significato": "Le regole che riconducono un angolo qualsiasi al primo quadrante, dove i valori si sanno a memoria.",
+      "esempio": "$\\sin(\\pi - x) = \\sin x$"
+    },
+    {
       "termine": "Angoli notevoli",
       "significato": "I valori di seno e coseno che vanno saputi a memoria, perché compaiono nel risultato finale di quasi tutti gli esercizi trigonometrici.",
       "esempio": "$\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$, $\\cos\\pi = -1$"
@@ -69,6 +74,11 @@
     {
       "termine": "Continuità",
       "significato": "Una funzione è continua in un punto se il limite in quel punto coincide con il valore che assume lì. In pratica: il grafico non fa salti."
+    },
+    {
+      "termine": "Controesempio",
+      "significato": "Un caso concreto che mostra che un'affermazione è falsa. Ne basta uno per far cadere una regola generale.",
+      "esempio": "$|x|$ è continua ma non derivabile in $0$: quindi la continuità non implica la derivabilità."
     },
     {
       "termine": "Converge",
@@ -254,6 +264,11 @@
       "significato": "I due quantificatori. L'ordine in cui compaiono cambia tutto: in $\\forall \\epsilon\\ \\exists n_0$ l'indice $n_0$ dipende da $\\epsilon$."
     },
     {
+      "termine": "Periodicità",
+      "significato": "Una funzione è periodica se si ripete identica a intervalli regolari. Seno e coseno hanno periodo $2\\pi$, la tangente $\\pi$. Basta studiarne un periodo per conoscerla tutta.",
+      "esempio": "$\\sin(x + 2\\pi) = \\sin x$"
+    },
+    {
       "termine": "Polinomio di Taylor",
       "significato": "L'approssimazione di una funzione con un polinomio costruito sulle sue derivate in un punto. Più gradi si usano, meglio approssima lì vicino."
     },
@@ -278,9 +293,18 @@
       "significato": "Un punto dove la derivata si annulla. Può essere un massimo, un minimo, oppure nessuno dei due (flesso a tangente orizzontale)."
     },
     {
+      "termine": "Quadrante",
+      "significato": "Uno dei quattro settori in cui gli assi dividono il piano. Serve a stabilire il segno di seno, coseno e tangente senza rifare i conti."
+    },
+    {
       "termine": "Raccoglimento a fattor comune",
       "significato": "Mettere in evidenza un fattore presente in tutti i termini, per poterlo semplificare. Nel rapporto incrementale è il passaggio che elimina la h al denominatore.",
       "esempio": "$\\frac{h(2x_0+h)}{h} = 2x_0 + h$"
+    },
+    {
+      "termine": "Radiante",
+      "significato": "L'unità di misura degli angoli usata in Analisi: un giro intero è $2\\pi$. I limiti notevoli e le derivate trigonometriche valgono solo in radianti.",
+      "esempio": "$180° = \\pi$, $90° = \\frac{\\pi}{2}$"
     },
     {
       "termine": "Rapporto incrementale",
@@ -291,6 +315,11 @@
       "termine": "Regola della catena",
       "significato": "Come si deriva una funzione dentro un'altra: si deriva quella esterna lasciando l'argomento com'è, poi si moltiplica per la derivata dell'argomento.",
       "esempio": "$[\\sin(3x)]' = \\cos(3x) \\cdot 3$"
+    },
+    {
+      "termine": "Relazione fondamentale",
+      "simbolo": "$\\sin^2 x + \\cos^2 x = 1$",
+      "significato": "Da una funzione trigonometrica si ricava l'altra. È il teorema di Pitagora sulla circonferenza di raggio 1."
     },
     {
       "termine": "Se e solo se",
