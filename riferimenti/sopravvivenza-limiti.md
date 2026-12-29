@@ -12,7 +12,7 @@
 | $60°$ | $\pi/3$ | $\dfrac{\sqrt{3}}{2}$ | $\dfrac{1}{2}$ | $\sqrt{3}$ |
 | $90°$ | $\pi/2$ | $1$ | $0$ | non esiste |
 
-**Trucco per ricordarla:** al numeratore di $\sin$ metti in ordine $\sqrt{0}, \sqrt{1}, \sqrt{2}, \sqrt{3}, \sqrt{4}$ (tutto diviso $2$): viene $0, \tfrac12, \tfrac{\sqrt2}{2}, \tfrac{\sqrt3}{2}, 1$. Per $\cos$ leggi la stessa fila al contrario. La $\tan$ e sempre $\sin/\cos$, non serve impararla a parte.
+**Trucco per ricordarla:** al numeratore di $\sin$ metti in ordine $\sqrt{0}, \sqrt{1}, \sqrt{2}, \sqrt{3}, \sqrt{4}$ (tutto diviso $2$): viene $0, \tfrac12, \tfrac{\sqrt2}{2}, \tfrac{\sqrt3}{2}, 1$. Per $\cos$ leggi la stessa fila al contrario. La $\tan$ è sempre $\sin/\cos$, non serve impararla a parte.
 
 **Gli altri quadranti — stessi valori, cambia solo il segno:**
 

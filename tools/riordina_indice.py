@@ -3,8 +3,8 @@
 Raggruppa le schede in macro-aree coerenti, come base di partenza per schede/index.json.
 
 Uso:
-    python3 tools/riordina_indice.py            # riscrive schede/index.json
-    python3 tools/riordina_indice.py --prova    # mostra solo cosa farebbe
+    python3 tools/riordina_indice.py --prova         # mostra solo cosa farebbe
+    python3 tools/riordina_indice.py --sovrascrivi   # riscrive schede/index.json da zero
 
 Il problema che risolve: le schede sono state generate una dispensa alla volta, quindi
 ogni scheda si e scelta il proprio nome di gruppo. Il risultato sono decine di gruppi
@@ -138,6 +138,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--prova", action="store_true", help="mostra il risultato senza scrivere")
     ap.add_argument("--cartella", default=CARTELLA)
+    ap.add_argument("--sovrascrivi", action="store_true",
+                    help="riscrive un index.json gia esistente, perdendo l'ordine curato a mano")
     args = ap.parse_args()
 
     if not os.path.isdir(args.cartella):
@@ -184,6 +186,9 @@ def main():
         return
 
     percorso = os.path.join(args.cartella, "index.json")
+    if os.path.exists(percorso) and not args.sovrascrivi:
+        sys.exit(f"\n{percorso} esiste gia ed e curato a mano: non lo tocco.\n"
+                 "Per ripartire davvero da zero aggiungi --sovrascrivi.")
     with open(percorso, "w", encoding="utf-8") as f:
         json.dump(indice, f, ensure_ascii=False, indent=2)
         f.write("\n")

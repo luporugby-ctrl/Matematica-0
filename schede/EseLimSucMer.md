@@ -19,7 +19,7 @@ Conoscenza delle proprietà fondamentali di potenze, logaritmi ed esponenziali, 
 3. Limite della radice $n$-esima: $\lim_{n \to +\infty} \sqrt[n]{n^b} = 1$ per ogni $b \in \mathbb{R}$.
 4. Limite notevole del numero di Nepero: $\lim_{n \to +\infty} (1 + \frac{1}{n})^n = e$.
 5. Teorema del confronto (carabinieri): se $a_n \le c_n \le b_n$ e $\lim a_n = \lim b_n = L$, allora $\lim c_n = L$.
-6. Criterio del rapporto: se $\lim_{n \to +\infty} \frac{a_{n+1}}{a_n} = L$, allora la successione tende a $0$ se $L < 1$ e a $+\infty$ se $L > 1$.
+6. Criterio del rapporto: se $a_n > 0$ e $\lim_{n \to +\infty} \frac{a_{n+1}}{a_n} = L$, allora la successione tende a $0$ se $L < 1$ e a $+\infty$ se $L > 1$. Se $L = 1$ il criterio non dice nulla.
 
 ## Metodi risolutivi usati nel corso
 - Messa in evidenza: si isola il termine di grado massimo (o di ordine superiore nella gerarchia) sia al numeratore che al denominatore per semplificare la frazione.

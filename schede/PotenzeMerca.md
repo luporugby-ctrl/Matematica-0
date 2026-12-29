@@ -31,7 +31,7 @@ Conoscenza delle definizioni di limite, operazione con le forme indeterminate, a
 - Razionalizzazione per gestire differenze tra radici.
 
 ## Errori tipici da segnalare allo studente
-- Confusione nel segno di $\sqrt{x^{2n}} = |x|$: dimenticare che per $x\to -\infty$, $|x| = -x$.
+- Confusione nel segno di $\sqrt{x^2} = |x|$ (in generale $\sqrt{x^{2n}} = |x|^n$): dimenticare che per $x\to -\infty$, $|x| = -x$.
 - Sbagliare la gerarchia degli infiniti, dando priorità al polinomio rispetto all'esponenziale.
 - Applicare i limiti notevoli in modo meccanico senza verificare che l'argomento tenda effettivamente a $0$ (es. nel caso di $f(x) \to 0$, usare $\frac{\log(1+f(x))}{f(x)} \to 1$).
 - Errore nel calcolo del limite di una differenza ($\infty - \infty$) trattandola come un limite di rapporto senza prima manipolare l'espressione.

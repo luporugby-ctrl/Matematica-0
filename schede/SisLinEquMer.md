@@ -19,10 +19,10 @@ Conoscenza di base degli spazi vettoriali, del concetto di base e dimensione, e 
 2. Formula di Grassmann: Per due sottospazi $V_1, V_2$ finitamente generati:
    $\dim V_1 + \dim V_2 = \dim(V_1 + V_2) + \dim(V_1 \cap V_2)$.
 3. Corollario 2b: Ogni sistema di $n$ incognite è equivalente a un sistema di al massimo $n+1$ equazioni.
-4. Proposizione 2: $V_1 + V_2$ è somma diretta se e solo se ogni vettore del sommo si scrive in modo unico come somma di un vettore di $V_1$ e uno di $V_2$.
+4. Proposizione 2: $V_1 + V_2$ è somma diretta se e solo se ogni vettore della somma si scrive in modo unico come somma di un vettore di $V_1$ e uno di $V_2$.
 
 ## Metodi risolutivi usati nel corso
-- Per determinare l'equivalenza: Verificare se i sistemi hanno lo stesso rango (spazio delle soluzioni).
+- Per determinare l'equivalenza: Verificare che i due sistemi abbiano lo stesso insieme di soluzioni. Per sistemi compatibili si confrontano i ranghi delle matrici complete: quello di $A$, quello di $A'$ e quello del sistema ottenuto unendoli devono coincidere tutti e tre. Avere lo stesso rango non basta (es. $x=0$ e $y=0$ in due incognite).
 - Per verificare la dipendenza lineare: Si analizza se l'aggiunta di una nuova equazione al sistema originale modifica il rango della matrice completa (se il rango non aumenta, l'equazione dipende linearmente dalle precedenti).
 - Per calcolare l'intersezione di sottospazi: Si pongono a sistema le equazioni cartesiane definenti i due sottospazi o si uguagliano le combinazioni lineari dei generatori.
 - Per verificare la somma diretta: Si controlla se $\dim(V_1 \cap V_2) = 0$.

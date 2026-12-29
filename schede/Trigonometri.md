@@ -10,8 +10,8 @@ Conoscenza della geometria del piano, delle proprietà del triangolo rettangolo,
 ## Definizioni e notazione del corso
 - Circonferenza goniometrica: circonferenza centrata nell'origine con raggio $r=1$.
 - Radiante: misura dell'arco di circonferenza unitaria. Relazione fondamentale: $\pi = 180^\circ$.
-- Funzioni trigonometriche: definite tramite le coordinate $(cos \theta, \sin \theta)$ del punto $P$ sulla circonferenza.
-- Relazione pitagorica: $(cos \theta)^2 + (\sin \theta)^2 = 1$.
+- Funzioni trigonometriche: definite tramite le coordinate $(\cos \theta, \sin \theta)$ del punto $P$ sulla circonferenza.
+- Relazione pitagorica: $(\cos \theta)^2 + (\sin \theta)^2 = 1$.
 - Periodicità: $f(x+kT) = f(x)$.
 
 ## Risultati fondamentali
@@ -22,12 +22,12 @@ Conoscenza della geometria del piano, delle proprietà del triangolo rettangolo,
 3. Formule di duplicazione:
    $\sin(2x) = 2 \sin x \cos x$
    $\cos(2x) = \cos^2 x - \sin^2 x$
-4. Formule di bisezione (derivate da 6 e 7):
+4. Formule di bisezione (si ricavano dalla duplicazione del coseno e dall'identità fondamentale):
    $\cos^2 x = \frac{1 + \cos(2x)}{2}, \quad \sin^2 x = \frac{1 - \cos(2x)}{2}$
 5. Formule di prostaferesi e Werner (es. $\sin x_1 \cdot \sin x_2 = \frac{1}{2}[\cos(x_1 - x_2) - \cos(x_1 + x_2)]$).
 
 ## Metodi risolutivi usati nel corso
-- Restrizione del dominio: per invertire funzioni non iniettive (es. $cos|_{[0, \pi]}$ o $\sin|_{[-\pi/2, \pi/2]}$).
+- Restrizione del dominio: per invertire funzioni non iniettive (es. $\cos|_{[0, \pi]}$ o $\sin|_{[-\pi/2, \pi/2]}$).
 - Uso della circonferenza goniometrica per individuare graficamente simmetrie, parità/disparità e segni delle funzioni.
 - Risoluzione di equazioni trigonometriche mediante scomposizione o identità.
 - Analisi grafica tramite trasformazioni: traslazioni e confronti di grafici (es. confronto tra $\sin x$ e $\cos x$).

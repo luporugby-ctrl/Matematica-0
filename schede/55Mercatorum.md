@@ -8,7 +8,7 @@ gruppo: Preliminari
 Conoscenza della logica di base, delle proprietà fondamentali dei numeri reali, delle operazioni aritmetiche e della notazione insiemistica elementare.
 
 ## Definizioni e notazione del corso
-* **Insiemi:** Operazioni di unione $A \cup B = \{x : x \in A \lor x \in B\}$, intersezione $A \cap B = \{x : x \in A \land x \in C\}$, differenza $A \setminus B = \{x \in A : x \notin B\}$.
+* **Insiemi:** Operazioni di unione $A \cup B = \{x : x \in A \lor x \in B\}$, intersezione $A \cap B = \{x : x \in A \land x \in B\}$, differenza $A \setminus B = \{x \in A : x \notin B\}$.
 * **Sottoinsiemi:** $A$ è sottoinsieme di $B$ se ogni elemento di $A$ appartiene a $B$.
 * **Insieme delle parti:** $\mathcal{P}(A)$ indica l'insieme di tutti i sottoinsiemi di $A$, incluso l'insieme vuoto $\emptyset$.
 * **Estremi:** Sia $E \subseteq \mathbb{R}$. $m$ è un minorante se $m \leq x$ per ogni $x \in E$. L'estremo inferiore $\inf E$ è il massimo dei minoranti. Il minimo $\min E$ esiste se $\inf E \in E$. Analogamente per maggioranti, estremo superiore $\sup E$ e massimo $\max E$.
@@ -36,4 +36,4 @@ Conoscenza della logica di base, delle proprietà fondamentali dei numeri reali,
 * Verifica della relazione di sottoinsieme tra insiemi dati o definizioni di $\mathcal{P}(A)$.
 * Analisi di insiemi di numeri reali: individuazione di $\inf, \sup, \min, \max$ e verifica se l'insieme è limitato superiormente/inferiormente.
 * Dimostrazioni di divisibilità di espressioni polinomiali o esponenziali tramite il principio di induzione.
-* Dimostrazioni di disuguaglianze tra espressioni numeriche (es. factorials, potenze) usando l'induzione.
+* Dimostrazioni di disuguaglianze tra espressioni numeriche (es. fattoriali, potenze) usando l'induzione.
