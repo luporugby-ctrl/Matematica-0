@@ -653,7 +653,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 @media (prefers-color-scheme: dark){ :root:not([data-tema="chiaro"]) #esame input{color-scheme:dark} }
 .scelte{border:none;display:grid;gap:9px;margin-bottom:22px}
 .scelte legend{margin-bottom:9px}
-.scelte-formato{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.scelte-formato{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .scelta-riga{
   display:flex;gap:10px;align-items:flex-start;cursor:pointer;
   border:1px solid var(--bordo);border-radius:9px;padding:11px 13px;
@@ -3127,18 +3127,21 @@ Usa termini quotidiani. Mantieni formattazione LaTeX.`;
         // Regole Mercatorum 2026/27: quattro opzioni, un punto per ogni risposta giusta, zero
         // per quelle sbagliate o lasciate in bianco, sufficienza a 18/30. La domanda della lode
         // conta solo se tutte le altre sono giuste.
+        // La prova di Matematica 0 non esiste all'universita: usa le regole dell'intermedia per
+        // misurare le basi. Togliendo i gruppi non studiati diventa una prova a meta percorso.
         const LEZIONI_FINALE = 10;  // le ultime 10 lezioni stanno solo nella prova finale
         const FORMATI_ESAME = {
             unica:      { nome: 'Prova unica',      domande: 30, lode: true,  minuti: 45, dove: 'In sede, su tutto il programma.' },
             intermedia: { nome: 'Prova intermedia', domande: 24, lode: false, minuti: 35, dove: 'Online, senza le ultime 10 lezioni.' },
-            finale:     { nome: 'Prova finale',     domande: 6,  lode: true,  minuti: 15, dove: "In sede dopo l'intermedia, solo sulle ultime 10 lezioni." }
+            finale:     { nome: 'Prova finale',     domande: 6,  lode: true,  minuti: 15, dove: "In sede dopo l'intermedia, solo sulle ultime 10 lezioni." },
+            basi:       { nome: 'Matematica 0',     domande: 24, lode: false, minuti: 35, dove: "Le basi, con le regole dell'intermedia.", basi: true }
         };
         const SOGLIA_ESAME = 18;
         const SOGLIA_INTERMEDIA = 15;
         const DOMANDE_PER_LOTTO = 11;
         const LETTERE = ['A', 'B', 'C', 'D'];
 
-        let sceltaEsame = { formato: 'unica', gruppiEsclusi: new Set(), soloSuperati: false };
+        let sceltaEsame = { formato: 'unica', stile: 'esame', gruppiEsclusi: new Set(), soloSuperati: false };
         let preparazione = null;  // { pronte, totali } mentre l'AI scrive le domande
         let esame = null;         // { fase: 'pronta' | 'corso' | 'finita', formato, domande, risposte, ... }
         let orologio = null;
@@ -3146,15 +3149,15 @@ Usa termini quotidiani. Mantieni formattazione LaTeX.`;
         const totaleDomande = f => f.domande + (f.lode ? 1 : 0);
 
         // --- quali argomenti ---
-        function argomentiDelCorso() {
+        function argomentiDelCorso(basi) {
             return syllabusGroups.flatMap(g => g.topics
-                .filter(t => !t.base)
-                .map(t => ({ id: t.id, num: +t.num, titolo: t.titolo, gruppo: g.groupName })))
+                .filter(t => !!t.base === !!basi)
+                .map(t => ({ id: t.id, num: +t.num, titolo: t.titolo, gruppo: g.groupName, base: !!t.base })))
                 .sort((a, b) => a.num - b.num);
         }
 
         function argomentiDelFormato(formato) {
-            const tutti = argomentiDelCorso();
+            const tutti = argomentiDelCorso(FORMATI_ESAME[formato].basi);
             if (formato === 'intermedia') return tutti.slice(0, -LEZIONI_FINALE);
             if (formato === 'finale') return tutti.slice(-LEZIONI_FINALE);
             return tutti;
@@ -3185,26 +3188,56 @@ Usa termini quotidiani. Mantieni formattazione LaTeX.`;
 
         // --- scrittura e controllo delle domande ---
         const SISTEMA_ESAME = `Sei un docente universitario italiano di Analisi Matematica 1 e Algebra lineare, e lavori ai quesiti a risposta multipla di un esame.
-Le <SchedaDelCorso> sono la fonte autorevole: usa la loro notazione, le loro definizioni e i loro metodi. La correttezza matematica viene prima di tutto.
+Se ricevi delle <SchedaDelCorso>, sono la fonte autorevole: usa la loro notazione, le loro definizioni e i loro metodi. La correttezza matematica viene prima di tutto.
 Rispondi soltanto con l'elenco JSON richiesto, senza testo prima o dopo.`;
 
-        // Quando gli argomenti sono pochi lo stesso finisce in piu lotti: un taglio diverso evita doppioni.
-        const TAGLI = [
-            'i calcoli con quattro risultati possibili',
-            "le proprieta di un oggetto preciso (parita, limitatezza, continuita, rango, compatibilita...)",
-            'i casi particolari, dove si applica la regola sbagliata piu facilmente'
-        ];
+        // Due stili a scelta. "tagli" serve quando gli argomenti sono pochi e lo stesso finisce in piu
+        // lotti: un taglio diverso per ogni lotto evita i doppioni.
+        const STILI_ESAME = {
+            // Come i test di preparazione della piattaforma: un oggetto preciso e poi "Allora".
+            esame: {
+                nome: "Come all'esame",
+                dove: `Una funzione, un'equazione o una matrice, poi "Allora" e quattro opzioni brevi.`,
+                regole: quanti => `
+- Di teoria pura (una definizione, l'enunciato di un teorema) al massimo ${Math.ceil(quanti / 5)} su ${quanti}.
+- Quasi tutti partono da un oggetto preciso e chiedono cosa ne segue: "Si consideri ... Allora".
+- Le opzioni sono brevissime: quattro risultati, oppure quattro proprieta dell'oggetto. Tra i risultati ci puo stare anche "non esiste", "non e integrabile", "non ha soluzioni".`,
+                tagli: [
+                    'i calcoli con quattro risultati possibili',
+                    'le proprieta di un oggetto preciso',
+                    'i casi particolari, dove si applica la regola sbagliata piu facilmente'
+                ]
+            },
+            teoria: {
+                nome: 'Con più teoria',
+                dove: 'Metà calcoli e metà definizioni, teoremi e "quale affermazione è vera?".',
+                regole: quanti => `
+- Circa meta di teoria e meta di calcolo.
+- La teoria chiede di capire, non di ripetere a memoria: quale affermazione e sempre vera, quale ipotesi serve davvero, quale conclusione si puo trarre e quale no.
+- Le opzioni sbagliate della teoria sono affermazioni verosimili ma false, che cadono con un controesempio semplice.`,
+                tagli: [
+                    'le definizioni, le ipotesi e le tesi dei teoremi',
+                    'i calcoli brevi',
+                    'gli errori tipici, i controesempi e i casi particolari'
+                ]
+            }
+        };
 
-        // Lo stile dei test di preparazione della piattaforma: quasi sempre un oggetto preciso e poi
-        // "Allora". Gli esempi sono inventati: i quesiti veri non vanno copiati in un repo pubblico.
-        const STILE_ESAME = `
-- Quasi tutti partono da un oggetto preciso (una funzione, un limite, un integrale, una serie, una matrice, un sistema) e chiedono cosa ne segue: "Si consideri ... Allora". Prendi spunto dalle "Tipologie di esercizio da generare" di ogni scheda.
-- Le opzioni sono brevissime: quattro risultati, oppure quattro proprieta dell'oggetto. Tra i risultati ci puo stare anche "non e integrabile", "il limite non esiste", "il sistema non e compatibile".
-- Esempi di forma, da non riusare (la prima opzione e quella giusta):
+        // Gli esempi sono inventati: i quesiti veri della piattaforma non vanno copiati in un repo pubblico.
+        const ESEMPI_CORSO = `
+- Prendi spunto dalle "Tipologie di esercizio da generare" di ogni scheda.
+- Trasformazioni elementari: $(i,j)$ e lo scambio di due righe, $(i,j;k)$ somma alla riga $i$ la riga $j$ moltiplicata per $k$. Non chiamarle di prima o seconda specie: le schede non usano gli stessi nomi.
+- Esempi di forma per i quesiti di calcolo, da non riusare (la prima opzione e quella giusta):
   Si consideri la funzione $f(x)=\\log(x^2+1)$. Allora | $f$ è pari | $f$ è invertibile | $f$ è limitata superiormente | il dominio di $f$ è $(0,+\\infty)$
   Si consideri l'integrale $\\int_0^1 x e^{x^2}\\,dx$. Allora | vale $\\frac{e-1}{2}$ | vale $e-1$ | vale $\\frac{e}{2}$ | la funzione non è integrabile in $[0,1]$
-  Si consideri la matrice $$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$$ Allora | il rango di $A$ è $1$ | $A$ è invertibile | $\\det(A)=8$ | le righe di $A$ sono linearmente indipendenti
-- Trasformazioni elementari: $(i,j)$ e lo scambio di due righe, $(i,j;k)$ somma alla riga $i$ la riga $j$ moltiplicata per $k$. Non chiamarle di prima o seconda specie: le schede non usano gli stessi nomi.`;
+  Si consideri la matrice $$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$$ Allora | il rango di $A$ è $1$ | $A$ è invertibile | $\\det(A)=8$ | le righe di $A$ sono linearmente indipendenti`;
+
+        const ESEMPI_BASI = `
+- Il livello e quello del precorso: la matematica delle superiori che serve prima di Analisi 1. Niente limiti, derivate, integrali o matrici. Numeri piccoli e conti puliti.
+- Esempi di forma per i quesiti di calcolo, da non riusare (la prima opzione e quella giusta):
+  Si consideri l'equazione $x^2-5x+6=0$. Allora | le soluzioni sono $2$ e $3$ | le soluzioni sono $-2$ e $-3$ | ha una sola soluzione | non ha soluzioni reali
+  La disequazione $\\frac{x-1}{x+2}>0$ è verificata per | $x<-2$ oppure $x>1$ | $-2<x<1$ | $x>1$ | $x\\neq -2$
+  $\\log_2 12-\\log_2 3$ è uguale a | $2$ | $\\log_2 9$ | $4$ | $\\log_2 36$`;
 
         async function schedeDelLotto(lotto) {
             const unici = [...new Map(lotto.map(a => [a.id, a])).values()];
@@ -3212,13 +3245,13 @@ Rispondi soltanto con l'elenco JSON richiesto, senza testo prima o dopo.`;
             return testi.map(schedaBlock).join('');
         }
 
-        function promptDomande(lotto, schede, taglio) {
+        function promptDomande(lotto, schede, taglio, stile) {
             return `Scrivi ${lotto.length} quesiti, uno per ogni voce di questo elenco e nello stesso ordine:
 ${lotto.map((a, i) => `${i + 1}. id "${a.id}": ${a.titolo}`).join('\n')}
 ${schede}
 COME DEVONO ESSERE
 - Quattro opzioni, una sola giusta. Le altre tre devono essere sbagliate senza ambiguita.
-- Si risolvono a mano in un minuto e mezzo, senza calcolatrice. Di teoria pura (una definizione, l'enunciato di un teorema) al massimo ${Math.ceil(lotto.length / 5)} su ${lotto.length}.${STILE_ESAME}
+- Si risolvono a mano in un minuto e mezzo, senza calcolatrice.${stile.regole(lotto.length)}${lotto[0].base ? ESEMPI_BASI : ESEMPI_CORSO}
 - Le opzioni sbagliate sono gli errori che uno studente fa davvero, con forma e lunghezza simili a quella giusta.
 - La domanda sta in due righe, matrici e sistemi a parte. Ogni opzione sta in una riga e contiene una sola affermazione, non due unite da "e".
 - Mai "tutte le precedenti" o "nessuna delle precedenti", mai riferimenti alla lettera o alla posizione: l'ordine viene mescolato.
@@ -3307,9 +3340,9 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
 
         // Un lotto: l'AI scrive le domande, poi le risolve di nuovo senza sapere quale opzione
         // era segnata come giusta. Passano solo quelle su cui le due risposte coincidono.
-        async function preparaLotto(lotto, taglio, segnale) {
+        async function preparaLotto(lotto, taglio, stile, segnale) {
             const schede = await schedeDelLotto(lotto);
-            const scritte = leggiOggetti(await callAI(promptDomande(lotto, schede, taglio), "", segnale, SISTEMA_ESAME));
+            const scritte = leggiOggetti(await callAI(promptDomande(lotto, schede, taglio, stile), "", segnale, SISTEMA_ESAME));
             const domande = scritte
                 .map((v, i) => sistemaDomanda(v, i, lotto, scritte.length === lotto.length))
                 .filter(Boolean);
@@ -3332,6 +3365,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
         async function scriviProva(segnale) {
             const nomeFormato = sceltaEsame.formato;
             const formato = FORMATI_ESAME[nomeFormato];
+            const nomeStile = sceltaEsame.stile, stile = STILI_ESAME[nomeStile];
             const totali = totaleDomande(formato);
             const bacino = argomentiScelti();
             const pronte = [];
@@ -3350,7 +3384,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
                 const ripetuti = quantiLotti > 1 && bacino.length < estratti.length;
 
                 await Promise.all(lotti.map(async (lotto, i) => {
-                    const esito = await preparaLotto(lotto, ripetuti ? TAGLI[(i + giro) % TAGLI.length] : '', segnale);
+                    const esito = await preparaLotto(lotto, ripetuti ? stile.tagli[(i + giro) % stile.tagli.length] : '', stile, segnale);
                     if (!esito.ricontrollate) ricontrollate = false;
                     esito.domande.forEach(d => {
                         if (!pronte.some(p => impronta(p.domanda) === impronta(d.domanda))) pronte.push(d);
@@ -3369,7 +3403,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
             chiudiErrorPanel();
             const domande = mescola(pronte).slice(0, totali);
             esame = {
-                fase: 'pronta', formato: nomeFormato, domande: domande,
+                fase: 'pronta', formato: nomeFormato, stile: nomeStile, domande: domande,
                 risposte: domande.map(() => null), attuale: 0,
                 lode: formato.lode && domande.length === totali,
                 ricontrollate: ricontrollate
@@ -3493,7 +3527,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
             salvaEsame();
             const v = valutaProva(esame);
             const storico = leggiStorico();
-            storico.unshift({ quando: Date.now(), formato: esame.formato, voto: v.voto, su: v.su, lode: v.lode });
+            storico.unshift({ quando: Date.now(), formato: esame.formato, stile: esame.stile, voto: v.voto, su: v.su, lode: v.lode });
             try { localStorage.setItem('tutor_simulazioni_fatte', JSON.stringify(storico.slice(0, 10))); } catch (err) { /* resta solo l'ultima */ }
             if (scaduta) showToast("Tempo scaduto: ho consegnato io.");
             if (!document.getElementById('esame').classList.contains('hidden')) apriEsame();
@@ -3523,7 +3557,15 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
             };
         }
 
+        // Le prove salvate prima che esistessero gli stili non hanno il campo.
+        const nomeProva = p => (FORMATI_ESAME[p.formato] ? FORMATI_ESAME[p.formato].nome : 'Prova') + (p.stile === 'teoria' ? ' con più teoria' : '');
+
         function giudizio(e, v) {
+            if (e.formato === 'basi') {
+                const bene = v.voto >= SOGLIA_INTERMEDIA;
+                return { bene: bene, testo: `${bene ? 'Sei sopra' : 'Sei sotto'} la soglia di una vera intermedia, che è ${SOGLIA_INTERMEDIA} su 24. ` + (bene
+                    ? 'Su questi argomenti le basi reggono.' : 'Prima di andare avanti con Analisi 1 ripassa gli argomenti qui sotto.') };
+            }
             if (e.formato === 'intermedia') {
                 if (v.voto < SOGLIA_INTERMEDIA) return { bene: false, testo: `Non basta: per accedere alla prova finale servono almeno ${SOGLIA_INTERMEDIA} risposte giuste su 24.` };
                 const mancano = SOGLIA_ESAME - v.voto;
@@ -3572,14 +3614,16 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
         function schermataScelta() {
             const scelto = sceltaEsame.formato;
             const possibili = argomentiDelFormato(scelto);
-            if (!possibili.length) {
-                return `<section class="pannello"><h3><i class="fas fa-stopwatch"></i> Simulazione d'esame</h3>
-                    <p class="nota">Le schede del corso non si sono caricate. Controlla la connessione e ricarica la pagina.</p></section>`;
-            }
             const formati = Object.entries(FORMATI_ESAME).map(([id, f]) => `
                 <label class="scelta-riga">
                     <input type="radio" name="formato-esame" id="formato-${id}" ${id === scelto ? 'checked' : ''} onchange="cambiaFormato('${id}')">
                     <span><b>${f.nome}</b><span>${durataScritta(f)}</span><span>${f.dove}</span></span>
+                </label>`).join('');
+
+            const stili = Object.entries(STILI_ESAME).map(([id, st]) => `
+                <label class="scelta-riga">
+                    <input type="radio" name="stile-esame" id="stile-${id}" ${id === sceltaEsame.stile ? 'checked' : ''} onchange="sceltaEsame.stile = '${id}'">
+                    <span><b>${st.nome}</b><span>${st.dove}</span></span>
                 </label>`).join('');
 
             const nomiGruppi = [...new Set(possibili.map(a => a.gruppo))];
@@ -3592,7 +3636,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
 
             const storico = leggiStorico();
             const fatte = !storico.length ? '' : `<section class="pannello"><h3><i class="fas fa-clock-rotate-left"></i> Le tue ultime prove</h3>` +
-                storico.map(p => `<div class="ripasso"><span>${FORMATI_ESAME[p.formato] ? FORMATI_ESAME[p.formato].nome : ''}
+                storico.map(p => `<div class="ripasso"><span>${nomeProva(p)}
                     <small>${new Date(p.quando).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</small></span>
                     <b>${esc(p.voto)}/${esc(p.su)}${p.lode ? ' e lode' : ''}</b></div>`).join('') + '</section>';
 
@@ -3601,13 +3645,14 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
                     <button class="chiudi" onclick="chiudiEsame()" aria-label="Chiudi la simulazione">&times;</button></div>
                 <p class="nota" style="margin-top:12px">Quattro opzioni, una sola giusta. Ogni risposta esatta vale un punto e gli errori non ne tolgono.</p>
                 <fieldset class="scelte scelte-formato"><legend class="etichetta">Tipo di prova</legend>${formati}</fieldset>
+                <fieldset class="scelte scelte-formato"><legend class="etichetta">Stile delle domande</legend>${stili}</fieldset>
                 <fieldset class="scelte scelte-gruppi"><legend class="etichetta">Argomenti</legend>${gruppi}
                     <label class="intera"><input type="checkbox" id="solo-superati" ${sceltaEsame.soloSuperati ? 'checked' : ''}
                         onchange="sceltaEsame.soloSuperati = this.checked; renderEsame()">
                         <span>Solo quelli che ho segnato come superati <span class="quanti">(${superati})</span></span></label>
                 </fieldset>
                 <div class="riga-fondo">
-                    <span class="nota" style="margin:0">${quanti ? `Le domande escono da ${quanti === 1 ? 'un argomento' : quanti + ' argomenti'}.`
+                    <span class="nota" style="margin:0">${!possibili.length ? 'Le schede del corso non si sono caricate: controlla la connessione e ricarica la pagina.' : quanti ? `Le domande escono da ${quanti === 1 ? 'un argomento' : quanti + ' argomenti'}.`
                         : sceltaEsame.soloSuperati && !superati ? 'Qui non hai ancora segnato argomenti come superati.' : 'Scegli almeno un argomento.'}</span>
                     <button id="btn-prepara" class="btn btn-inchiostro" onclick="preparaProva()" ${quanti ? '' : 'disabled style="opacity:.45;cursor:default"'}>
                         <i class="fas fa-wand-magic-sparkles"></i> Prepara la prova</button>
@@ -3630,7 +3675,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
             const f = FORMATI_ESAME[esame.formato];
             const totali = totaleDomande(f);
             const n = esame.domande.length;
-            return `<section class="pannello"><h3><i class="fas fa-stopwatch"></i> ${f.nome}: è pronta</h3>
+            return `<section class="pannello"><h3><i class="fas fa-stopwatch"></i> ${nomeProva(esame)}: è pronta</h3>
                 <p class="nota">${n < totali ? `${n} domande invece di ${totali}: le altre non hanno superato il controllo. Il voto sarà riportato in proporzione. Hai ${f.minuti} minuti.` : 'Hai ' + durataScritta(f)}
                     Il tempo parte quando premi Inizia. Durante la prova il prontuario non c'è, come all'esame.</p>
                 <div class="riga-fondo">
@@ -3685,7 +3730,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
         }
 
         function schermataEsito() {
-            const v = valutaProva(esame), g = giudizio(esame, v), f = FORMATI_ESAME[esame.formato];
+            const v = valutaProva(esame), g = giudizio(esame, v);
             const indici = esame.domande.map((d, i) => i);
             const daRivedere = indici.filter(i => !rispostaGiusta(esame, i));
             const giuste = indici.length - daRivedere.length;
@@ -3702,7 +3747,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
                     <button class="link-azione" onclick="apriArgomento('${esc(a.id)}')">Ripassa <i class="fas fa-arrow-right"></i></button></div>`).join('');
 
             return `<section class="pannello">
-                <span class="etichetta">${f.nome} · consegnata in ${tempoScritto(esame.durata)}</span>
+                <span class="etichetta">${nomeProva(esame)} · consegnata in ${tempoScritto(esame.durata)}</span>
                 <p class="voto ${g.bene ? 'bene' : 'male'}">${v.voto}/${v.su}${v.lode ? ' e lode' : ''}</p>
                 <p style="margin:6px 0 4px">${g.testo}</p>
                 <p class="nota">${v.contano !== v.su ? `${v.giuste} giuste su ${v.contano}, riportate in proporzione. ` : ''}${esame.ricontrollate

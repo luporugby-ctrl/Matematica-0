@@ -75,6 +75,11 @@ Mercatorum 2026/27: quattro opzioni, un punto per ogni risposta giusta, nessuna 
 | Prova unica | 30 + lode | 45 | tutto il corso |
 | Prova intermedia | 24 (ne servono 15) | 35 | tutto tranne le ultime 10 lezioni |
 | Prova finale | 6 + lode | 15 | le ultime 10 lezioni (numeri 50-59 dell'indice) |
+| Matematica 0 | 24 | 35 | le basi; non e' una prova dell'ateneo, usa le regole dell'intermedia |
+
+Ogni formato si puo' fare in due stili: "Come all'esame" imita i test di preparazione della
+piattaforma (un oggetto preciso, poi "Allora" e quattro opzioni brevi), "Con piu' teoria" divide le
+domande a meta' tra calcoli e definizioni, teoremi, affermazioni da valutare.
 
 Se l'ateneo cambia le regole si aggiornano `FORMATI_ESAME`, `LEZIONI_FINALE` e le due soglie in
 `index.html`.
@@ -82,9 +87,8 @@ Se l'ateneo cambia le regole si aggiornano `FORMATI_ESAME`, `LEZIONI_FINALE` e l
 - L'AI scrive le domande a partire dalle schede, poi le risolve una seconda volta senza sapere quale
   opzione era segnata come giusta. Se le due risposte non coincidono la domanda viene scartata. Per
   una prova unica servono di solito 6 richieste.
-- Lo stile imita i test di preparazione della piattaforma: un oggetto preciso, poi "Allora" e quattro
-  opzioni brevi. Si regola in `STILE_ESAME`. Li' dentro vanno solo esempi inventati: i quesiti veri
-  della piattaforma non si copiano in un repo pubblico.
+- Gli stili si regolano in `STILI_ESAME`, gli esempi in `ESEMPI_CORSO` ed `ESEMPI_BASI`. Li' vanno solo
+  esempi inventati: i quesiti veri della piattaforma non si copiano in un repo pubblico.
 - Le opzioni le mescola il programma, non il modello.
 - La prova si salva nel browser: se la pagina si ricarica si riprende da dove si era, e il tempo nel
   frattempo e' passato. La correzione non usa altre richieste.
