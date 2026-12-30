@@ -1,6 +1,12 @@
 # Revisione del progetto e piano di lavoro
 
 Revisione completa (tecnica, visiva, logica, didattica) di Matematica-0.
+
+> **Stato al 29 dicembre 2026.** Le fasi 0-4 sono fatte. Della 3.1 resta un punto: la regola generale
+> $x^n$ in `DerivataMerc.md`, da confrontare con la dispensa (la regola c'e' gia' in `FunzElMercat.md`).
+> La fase 5 (didattica avanzata) e' ancora da fare. La seconda revisione, di questa data, ha riletto
+> tutte e 59 le schede. Resta da verificare sulle dispense quale trasformazione elementare sia "di
+> prima specie": `AlgGauMercat.md` dice la somma di righe, `RisSis2Merca.md` lo scambio.
 Ogni intervento è numerato, con file, punto esatto e criterio di accettazione,
 pensato per essere eseguito da modelli economici (Haiku/Sonnet) un task alla volta.
 

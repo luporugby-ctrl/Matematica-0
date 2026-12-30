@@ -28,7 +28,7 @@ Concetti di base di spazi vettoriali, basi, dimensione, combinazione lineare e o
 
 ## Errori tipici da segnalare allo studente
 1. Confusione tra righe e colonne nella costruzione della matrice associata.
-2. Dimenticare che il rango dell'applicazione coincide con il rango della matrice associata solo dopo aver fissato una base.
+2. Credere che il rango dell'applicazione dipenda dalle basi scelte: la matrice associata cambia con le basi, il suo rango no.
 3. Errata applicazione delle trasformazioni di Gauss-Jordan durante il calcolo dell'inversa.
 4. Applicare il Teorema del Rango senza verificare che lo spazio sia finitamente generato.
 

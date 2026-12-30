@@ -30,7 +30,7 @@ Conoscenza della definizione di integrale di Riemann tramite somme superiori $S(
 1. Confusione nel cambio di segno quando si invertono gli estremi di integrazione.
 2. Applicazione errata della linearità su prodotti o quozienti di funzioni (es. pensare che l'integrale del prodotto sia il prodotto degli integrali).
 3. Errata gestione dei valori assoluti all'interno dell'integrale, ignorando che la disuguaglianza $\left| \int f \right| \leq \int |f|$ non è un'uguaglianza.
-4. Ignorare il segno della funzione: applicare le proprietà di monotonia senza verificare che la funzione mantenga un segno costante o che l'ordine delle funzioni sia rispettato su tutto l'intervallo.
+4. Ignorare il segno della funzione: leggere l'integrale come un'area anche dove la funzione è negativa, oppure applicare la monotonia senza verificare che $f(x) \leq g(x)$ valga su tutto l'intervallo.
 
 ## Tipologie di esercizio da generare
 - Esercizi a scelta multipla che richiedono di identificare l'equivalenza di un'espressione integrale manipolata (uso di additività e linearità).

@@ -23,13 +23,13 @@ Conoscenza della definizione di limite per successioni numeriche, proprietà deg
 ## Metodi risolutivi usati nel corso
 - **Verifica formale**: Utilizzo delle definizioni $\varepsilon-\delta$ o $M-\delta$ per dimostrare l'esistenza di un limite specifico (es. maggiorazione di $|f(x) - \ell|$ tramite la distanza $|x-x_0|$).
 - **Continuità a tratti**: Per funzioni definite a pezzi, la continuità in un punto di raccordo richiede l'uguaglianza dei limiti destro, sinistro e del valore della funzione nel punto.
-- **Utilizzo del limite di successioni**: Sfruttare il Teorema Ponte per negare l'esistenza di un limite (trovando due successioni che divergono a valori diversi).
+- **Utilizzo del limite di successioni**: Sfruttare il Teorema Ponte per negare l'esistenza di un limite (trovando due successioni che tendono a $x_0$ e lungo le quali $f$ tende a valori diversi).
 
 ## Errori tipici da segnalare allo studente
 1. Confondere il punto di accumulazione con un punto generico del dominio (la definizione di limite prescinde dal valore di $f$ in $x_0$).
 2. Dimenticare di verificare la continuità nei punti di raccordo in funzioni definite a tratti.
 3. Sbagliare la stima di $\delta$ in funzione di $\varepsilon$ durante le verifiche formali (es. non gestire correttamente il termine $|x+x_0|$).
-4. Assumere che il limite esista sempre senza verificare l'uguaglianza dei limiti unilateri.
+4. Assumere che il limite esista sempre senza verificare l'uguaglianza dei limiti unilaterali.
 
 ## Tipologie di esercizio da generare
 - Esercizi di verifica formale (scelta multipla o dimostrazione): dato $f(x)$, individuare la corretta espressione formale che definisce il limite (es. "$\forall \varepsilon > 0, \exists \delta > 0 : \dots$").

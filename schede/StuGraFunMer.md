@@ -18,14 +18,14 @@ Conoscenza delle proprietà delle funzioni elementari (esponenziali, logaritmi, 
 ## Risultati fondamentali
 1. **Ricerca asintoti**: Analisi dei limiti nei punti di accumulazione non inclusi in $A$ o agli estremi del dominio.
 2. **Primo criterio massimi/minimi**: Se $f'(x_0) = 0$, $x_0$ è minimo se $f''(x_0) > 0$, massimo se $f''(x_0) < 0$.
-3. **Secondo criterio massimi/minimi**: Dato $f'(x_0) = \dots = f^{(n-1)}(x_0) = 0$, se $n$ è pari: $f^{(n)}(x_0) > 0 \implies$ min, $f^{(n)}(x_0) < 0 \implies$ max; se $n$ è dispari: non è un estremo.
+3. **Secondo criterio massimi/minimi**: Dato $f'(x_0) = \dots = f^{(n-1)}(x_0) = 0$ e $f^{(n)}(x_0) \neq 0$, se $n$ è pari: $f^{(n)}(x_0) > 0 \implies$ min, $f^{(n)}(x_0) < 0 \implies$ max; se $n$ è dispari: non è un estremo.
 4. **Classificazione flessi**:
    - Tangente verticale: continua in $x_0$ ma non derivabile (limiti del rapporto incrementale $\infty$).
    - Tangente orizzontale: $f'(x_0) = 0$ e cambio di concavità.
    - Tangente obliqua: $f'(x_0) \neq 0$ e cambio di concavità.
 
 ## Metodi risolutivi usati nel corso
-- **Studio del dominio**: Risoluzione del sistema di condizioni di esistenza (denominatori $\neq 0$, argomenti logaritmi $> 0$, basi radici pari $\geq 0$).
+- **Studio del dominio**: Risoluzione del sistema di condizioni di esistenza (denominatori $\neq 0$, argomenti logaritmi $> 0$, radicandi delle radici pari $\geq 0$).
 - **Sfruttamento simmetrie**: Controllo $f(-x) = \pm f(x)$ per ridurre il dominio di studio.
 - **Ricerca asintoti obliqui**: Calcolo separato di $m$ e $q$ per $x \to +\infty$ e $x \to -\infty$, prestando attenzione al segno di $x$ (es. $\sqrt{x^2} = |x|$).
 - **Razionalizzazione**: Tecnica fondamentale per risolvere le forme indeterminate del tipo $\infty - \infty$ nel calcolo di $q$.

@@ -22,7 +22,7 @@ Conoscenza della definizione di limite di una successione, teorema dei carabinie
 
 ## Metodi risolutivi usati nel corso
 - Per dimostrare la convergenza al numero di Nepero, si riconduce la successione alla forma $(1 + 1/x_n)^{x_n}$ manipolando algebricamente l'espressione.
-- Per dimostrare che una successione è limitata (Bolzano-Weierstrass), si utilizza il metodo di bisezione su intervalli che contengono infiniti termini della successione.
+- Per estrarre una sottosuccessione convergente da una successione limitata (dimostrazione di Bolzano-Weierstrass), si utilizza il metodo di bisezione su intervalli che contengono infiniti termini della successione.
 - Per verificare la proprietà di Cauchy, si sfrutta l'equivalenza con la convergenza: se la successione converge, è di Cauchy; se è di Cauchy, ammette una sottosuccessione convergente e, per le proprietà dei lemmi di Cauchy, converge l'intera successione.
 
 ## Errori tipici da segnalare allo studente

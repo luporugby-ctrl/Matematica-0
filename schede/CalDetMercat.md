@@ -5,7 +5,7 @@ gruppo: Matrici, determinanti, sistemi lineari e applicazioni lineari
 # Teoria delle permutazioni e calcolo del determinante
 
 ## Prerequisiti
-Nozioni di base di insiemistica, applicazione tra insiemi (battività), operazioni aritmetiche fondamentali e rudimenti di algebra delle matrici.
+Nozioni di base di insiemistica, applicazione tra insiemi (biettività), operazioni aritmetiche fondamentali e rudimenti di algebra delle matrici.
 
 ## Definizioni e notazione del corso
 - $I_n = \{1, \dots, n\}$: insieme dei primi $n$ naturali.

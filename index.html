@@ -11,9 +11,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
-<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js"></script>
 <script>
 window.MathJax = {
     tex: {
@@ -641,6 +641,81 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .azzera:hover{color:var(--inchiostro)}
 #guided-chat-step:not(.hidden){display:flex}
 @media (min-width:821px){ .velo-colonna{display:none !important} }
+
+/* ---------------------------------------------------------- simulazione d'esame */
+/* i contatori riguardano gli esercizi; durante la prova sparisce anche il prontuario */
+.vista-esame .contatori,.vista-esame #apri-esame,.in-prova .intestazione .apri-prontuario{display:none}
+@media (max-width:820px){ .solo-largo{display:none} }
+/* si ridisegna a ogni clic: rifare ogni volta l'animazione d'ingresso sarebbe uno sfarfallio */
+#esame .pannello{animation:none}
+#esame input{color-scheme:light}
+:root[data-tema="scuro"] #esame input{color-scheme:dark}
+@media (prefers-color-scheme: dark){ :root:not([data-tema="chiaro"]) #esame input{color-scheme:dark} }
+.scelte{border:none;display:grid;gap:9px;margin-bottom:22px}
+.scelte legend{margin-bottom:9px}
+.scelte-formato{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.scelta-riga{
+  display:flex;gap:10px;align-items:flex-start;cursor:pointer;
+  border:1px solid var(--bordo);border-radius:9px;padding:11px 13px;
+  transition:border-color .15s,background .15s;
+}
+.scelta-riga:hover{border-color:var(--inchiostro)}
+.scelta-riga:has(input:checked){border-color:var(--inchiostro);background:var(--inchiostro-tenue)}
+.scelta-riga:has(input:focus-visible),.opzione:has(input:focus-visible){outline:2px solid var(--inchiostro);outline-offset:2px}
+.scelta-riga input,.opzione input{accent-color:var(--inchiostro);margin-top:4px;flex-shrink:0}
+.scelta-riga b{display:block;font-size:14px;font-weight:600}
+.scelta-riga span span{display:block;font-size:12.5px;color:var(--grafite-2)}
+.scelte-gruppi{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2px 16px}
+.scelte-gruppi label{display:flex;gap:9px;align-items:flex-start;font-size:13.5px;padding:5px 0;cursor:pointer}
+.scelte-gruppi input{accent-color:var(--inchiostro);margin-top:4px;flex-shrink:0}
+.scelte-gruppi .quanti{color:var(--grafite-3)}
+.scelte-gruppi .intera{grid-column:1/-1;border-top:1px solid var(--bordo);margin-top:7px;padding-top:11px}
+
+.prova-testa{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid var(--bordo);
+}
+.prova-tempo{font-family:"IBM Plex Mono",monospace;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
+.prova-tempo.poco{color:var(--rossa)}
+.prova-domanda{font-size:16px;margin-bottom:18px}
+.opzioni{display:flex;flex-direction:column;gap:9px}
+.opzione{
+  display:flex;gap:11px;align-items:flex-start;cursor:pointer;min-width:0;
+  border:1px solid var(--bordo);border-radius:9px;padding:12px 14px;
+  transition:border-color .15s,background .15s;
+}
+.opzione:hover{border-color:var(--inchiostro)}
+.opzione:has(input:checked){border-color:var(--inchiostro);background:var(--inchiostro-tenue)}
+.opzione .lettera{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--grafite-3);line-height:1.8}
+.opzione .corpo{flex:1;min-width:0;overflow-x:auto;overflow-y:hidden}
+.numeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:7px;margin:12px 0 4px}
+.numeri button{
+  height:40px;border:1px solid var(--bordo);border-radius:8px;color:var(--grafite-2);
+  font-family:"IBM Plex Mono",monospace;font-size:13px;transition:border-color .15s;
+}
+.numeri button:hover{border-color:var(--inchiostro)}
+.numeri button.data{background:var(--inchiostro-tenue);color:var(--inchiostro);border-color:transparent;font-weight:600}
+.numeri button.qui{border:2px solid var(--inchiostro)}
+
+.voto{font-family:"Instrument Serif",serif;font-size:58px;line-height:1.05}
+.voto.bene{color:var(--visto)}
+.voto.male{color:var(--rossa)}
+.ripasso{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-top:1px solid var(--bordo);font-size:14px}
+.pannello h3 + .ripasso{border-top:none;padding-top:0}
+.ripasso small{display:block;font-size:12.5px;color:var(--grafite-2)}
+.ripasso .link-azione{flex-shrink:0}
+.revisione{padding:20px 0;border-top:1px dashed var(--bordo)}
+.revisione:first-of-type{border-top:none;padding-top:0}
+.revisione .opzione{cursor:default;padding:10px 13px}
+.revisione .opzione:hover{border-color:var(--bordo)}
+.revisione .opzione.e-giusta{border-color:var(--visto);background:var(--visto-tenue)}
+.revisione .opzione.e-sbagliata{border-color:var(--rossa);background:var(--rossa-tenue)}
+.revisione .perche{font-size:13px;color:var(--grafite-2);margin-top:3px}
+.revisione .segno{font-size:12px;font-weight:600;margin-bottom:2px}
+.e-giusta .segno{color:var(--visto)}
+.e-sbagliata .segno{color:var(--rossa)}
+.svolgimento{margin-top:13px;font-size:14px}
+.prova-altre summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--inchiostro);padding:6px 0}
 </style>
 </head>
 <body>
@@ -697,7 +772,10 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
         <div>
             <h2 id="current-topic-title">Scegli un argomento</h2>
             <button class="apri-prontuario" onclick="apriProntuario()">
-                <i class="fas fa-book-open"></i> Prontuario e vocabolario
+                <i class="fas fa-book-open"></i> <span>Prontuario<span class="solo-largo"> e vocabolario</span></span>
+            </button>
+            <button id="apri-esame" class="apri-prontuario" onclick="apriEsame()">
+                <i class="fas fa-stopwatch"></i> <span id="apri-esame-testo">Simulazione d'esame</span>
             </button>
         </div>
         <div class="contatori">
@@ -726,7 +804,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
             <div class="passi">
                 <div class="passo">
                     <span class="n">01</span>
-                    <div><b>Salva la chiave</b><span>Nel pannello a sinistra. Resta sul tuo browser, non la vede nessun altro.</span></div>
+                    <div><b>Salva la chiave</b><span>Con il pulsante in alto a sinistra. Resta nel tuo browser: va solo a Google o ad Anthropic, quando chiedi qualcosa.</span></div>
                 </div>
                 <div class="passo">
                     <span class="n">02</span>
@@ -736,8 +814,14 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
                     <span class="n">03</span>
                     <div><b>Teoria, poi esercizi</b><span>Dieci esercizi per volta. Se sbagli non ti do il risultato: ti guido fino a trovarlo.</span></div>
                 </div>
+                <div class="passo">
+                    <span class="n">04</span>
+                    <div><b>Simula l'esame</b><span>Domande a risposta multipla a tempo, come alla prova vera. Il pulsante è in alto.</span></div>
+                </div>
             </div>
         </section>
+
+        <div id="esame" class="colonna-testo hidden"></div>
 
         <div id="workspace" class="colonna-testo hidden">
 
@@ -772,8 +856,8 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
                     </div>
                     <div class="suggerimenti">
                         <button class="suggerimento" onclick="chiediChiarimento('Puoi rifare l\'esempio con numeri diversi?')">Rifai l'esempio</button>
-                        <button class="suggerimento" onclick="chiediChiarimento('Puoi spiegarmelo in modo ancora piu semplice?')">Piu semplice</button>
-                        <button class="suggerimento" onclick="chiediChiarimento('Perche funziona cosi? Da dove viene questa regola?')">Perche funziona</button>
+                        <button class="suggerimento" onclick="chiediChiarimento('Puoi spiegarmelo in modo ancora più semplice?')">Più semplice</button>
+                        <button class="suggerimento" onclick="chiediChiarimento('Perché funziona così? Da dove viene questa regola?')">Perché funziona</button>
                     </div>
                     <div id="theory-chat" class="scambio"></div>
                 </div>
@@ -874,7 +958,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
                 <button class="minuto" onclick="testApiConnection()"><i class="fas fa-vial"></i> Prova il modello</button>
             </div>
             <div id="connection-test-result" class="esito hidden"></div>
-            <p class="minuto" style="margin-top:12px">La chiave resta nel browser, non viene inviata altrove.</p>
+            <p class="minuto" style="margin-top:12px">La chiave resta in questo browser e viene inviata solo al servizio AI che hai scelto.</p>
         </div>
     </div>
 </div>
@@ -919,17 +1003,18 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 
 <script>
         // --- PROVIDER CONFIG ---
+        // Modelli verificati a dicembre 2026. Il primo di ogni elenco e quello predefinito.
+        // Quelli Gemini sono tutti nel piano gratuito: se quello scelto e esaurito,
+        // sovraccarico o ritirato, l'app prova da sola gli altri nell'ordine.
         const PROVIDERS = {
             gemini: {
                 label: "Google Gemini",
                 placeholder: "Chiave AI Studio (AIza...)",
                 help: "https://aistudio.google.com/apikey",
                 models: [
-                    { id: "gemini-3.1-flash-lite",  label: "Veloce ed economico (3.1 Flash Lite)" },
-                    { id: "gemini-3-flash-preview", label: "Equilibrato (3 Flash)" },
-                    { id: "gemini-3.5-flash",       label: "Qualita alta (3.5 Flash)" },
-                    { id: "gemini-3.1-pro-preview", label: "Massima qualita (3.1 Pro)" },
-                    { id: "gemini-2.5-flash",       label: "Legacy (2.5 Flash, attivo fino a ottobre 2026)" }
+                    { id: "gemini-helium",         label: "Consigliato (Gemini Helium)" },
+                    { id: "gemini-3.8-flash",      label: "Equilibrato (3.8 Flash)" },
+                    { id: "gemini-3.5-flash-lite", label: "Il più veloce (3.5 Flash-Lite)" }
                 ]
             },
             anthropic: {
@@ -937,9 +1022,9 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
                 placeholder: "Chiave Anthropic (sk-ant-...)",
                 help: "https://console.anthropic.com/settings/keys",
                 models: [
-                    { id: "claude-haiku-4-5-20251001", label: "Veloce ed economico (Haiku 4.5)" },
-                    { id: "claude-sonnet-5",           label: "Consigliato (Sonnet 5)" },
-                    { id: "claude-opus-4-8",           label: "Massima qualita (Opus 4.8)" }
+                    { id: "claude-sonnet-5-6", label: "Consigliato (Sonnet 5.6)" },
+                    { id: "claude-haiku-5-5",  label: "Veloce ed economico (Haiku 5.5)" },
+                    { id: "claude-opus-5-6",   label: "Massima qualità (Opus 5.6)" }
                 ]
             }
         };
@@ -1117,6 +1202,7 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
         let currentTopic = null;
         let currentExercisesContext = "";
         let currentSolutions = [];  // riservate: mai mostrate, servono solo a correggere e guidare
+        let esitiDelSet = {};       // numero esercizio -> ultimo esito, per non contarlo due volte
         let completedModules = new Set();
         
         let guidedState = {
@@ -1151,6 +1237,7 @@ REGOLE TASSATIVE:
             loadStats();
             renderSidebar();
             renderKPIs();
+            riprendiEsame();
         };
 
         function renderKPIs() {
@@ -1239,6 +1326,36 @@ REGOLE TASSATIVE:
             'sinh','cosh','tanh','exp','log','ln','log10','log2','sqrt','cbrt','abs','sign',
             'floor','ceil','round','min','max','pow']);
 
+        // Mette tra parentesi l'esponente che segue "**-": un numero, un nome (@i@), una
+        // funzione col suo argomento o una parentesi, compresa un'eventuale altra potenza.
+        // Va da destra a sinistra, cosi gli esponenti annidati sono gia a posto.
+        function chiudiEsponentiNegativi(t) {
+            const fineTermine = i => {
+                const salta = () => { while (t[i] === ' ') i++; };
+                salta();
+                const m = /^(?:@\d+@|\d+(?:\.\d+)?)/.exec(t.slice(i));
+                if (m) { i += m[0].length; }
+                const dopo = i; salta();
+                if (t[i] === '(') {
+                    let aperte = 0;
+                    do { if (t[i] === '(') aperte++; if (t[i] === ')') aperte--; i++; } while (aperte && i < t.length);
+                } else { i = dopo; }
+                const potenza = /^\s*\*\*\s*/.exec(t.slice(i));
+                return potenza ? fineTermine(i + potenza[0].length) : i;
+            };
+            let da = t.length;
+            while (da > 0) {
+                const k = t.lastIndexOf('**', da - 1);
+                if (k < 0) break;
+                da = k;
+                const meno = /^\*\*\s*-/.exec(t.slice(k));
+                if (!meno) continue;
+                const inizio = k + meno[0].length, fine = fineTermine(inizio);
+                t = t.slice(0, k) + '**(-' + t.slice(inizio, fine) + ')' + t.slice(fine);
+            }
+            return t;
+        }
+
         // Compila un'espressione in una funzione, accettando solo token noti.
         function compilaEspressione(testo) {
             let t = String(testo).replace(/\^/g, '**');
@@ -1268,8 +1385,8 @@ REGOLE TASSATIVE:
             t = t.replace(/@(\d+)@\s*\(/g, (m, i) => pezzi[+i].tipo === 'fun' ? m : '@' + i + '@*(');
             t = t.replace(/@(\d+)@\s*@(\d+)@/g, (m, a, b) => '@' + a + '@*@' + b + '@');
 
-            // esponente negativo: x**-2 va letto come x**(-2)
-            t = t.replace(/\*\*\s*-\s*(\d+(?:\.\d+)?)/g, '**(-$1)');
+            // esponente negativo: 2**-x va letto come 2**(-x), qualunque cosa segua il meno
+            t = chiudiEsponentiNegativi(t);
 
             // meno unario: -x**3 deve valere -(x**3), che in JS richiede una riscrittura
             let prima;
@@ -1290,35 +1407,56 @@ REGOLE TASSATIVE:
             return f;
         }
 
-        // Estrae il blocco ```grafici dal testo del modello.
-        function estraiGrafici(testo) {
-            const m = testo.match(/```grafici\s*([\s\S]*?)```/);
-            if (!m) return { testo: testo, spec: [] };
-            let spec = [];
-            try {
-                const dati = JSON.parse(m[1].trim());
-                if (Array.isArray(dati)) spec = dati;
-            } catch (err) {
-                console.warn('blocco grafici non leggibile', err);
+        // Legge il JSON scritto dal modello. Se dentro c'e del LaTeX con la barra singola
+        // (\\frac, \\sqrt) il JSON non e valido: si raddoppiano le barre e si riprova.
+        function leggiJSON(grezzo) {
+            const testo = grezzo.trim();
+            const riparato = testo.replace(/\\\\|\\u[0-9a-fA-F]{4}|\\["\/]|\\n(?![a-zA-Z])|\\/g,
+                m => m === '\\' ? '\\\\' : m);
+            for (const prova of [riparato, testo]) {
+                try { return JSON.parse(prova); } catch (err) { /* si prova la forma successiva */ }
             }
-            return { testo: testo.replace(m[0], '').trim(), spec: spec };
+            return null;
+        }
+
+        // Estrae dal testo un blocco ```nome con dentro un elenco JSON e lo toglie.
+        // Se la risposta e stata tagliata a meta il blocco non si chiude: va tolto lo stesso,
+        // altrimenti le soluzioni riservate finirebbero sotto gli occhi dello studente.
+        function estraiBlocco(testo, nome) {
+            const m = testo.match(new RegExp('```' + nome + '\\s*([\\s\\S]*?)(?:```|$)'));
+            if (!m) return { testo: testo, voci: [] };
+            const dati = leggiJSON(m[1]);
+            if (!Array.isArray(dati)) console.warn('blocco ' + nome + ' non leggibile');
+            return { testo: testo.replace(m[0], '').trim(), voci: Array.isArray(dati) ? dati : [] };
+        }
+
+        function estraiGrafici(testo) {
+            const b = estraiBlocco(testo, 'grafici');
+            return { testo: b.testo, spec: b.voci };
+        }
+
+        // Testo semplice dentro innerHTML: senza questo, "a<b" viene letto come un tag.
+        function esc(testo) {
+            return String(testo == null ? '' : testo)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
         }
 
         // marked interpreta _ e * dentro le formule come corsivo/grassetto, prima ancora
         // che MathJax le veda: si mascherano i blocchi di matematica, si passa il testo a
         // marked, poi si ripristinano. Il risultato passa da DOMPurify prima di innerHTML.
-        function renderMarkdownConMatematica(testo) {
+        // Con inLinea il testo resta su una riga: "2." non diventa un elenco numerato.
+        function renderMarkdownConMatematica(testo, inLinea) {
             const blocchi = [];
             const maschera = (str) => str.replace(
                 /\$\$[\s\S]*?\$\$|\\\[[\s\S]*?\\\]|\$[^\$\n]+?\$|\\\([\s\S]*?\\\)/g,
                 m => { blocchi.push(m); return '@@MATH' + (blocchi.length - 1) + '@@'; }
             );
             const smaschera = (html) => html.replace(
-                /@@MATH(\d+)@@/g, (m, i) => blocchi[+i] !== undefined ? blocchi[+i] : m
+                /@@MATH(\d+)@@/g, (m, i) => blocchi[+i] !== undefined ? esc(blocchi[+i]) : m
             );
 
             const mascherato = maschera(String(testo));
-            const html = smaschera(marked.parse(mascherato));
+            const html = smaschera(inLinea ? marked.parseInline(mascherato) : marked.parse(mascherato));
             return window.DOMPurify ? DOMPurify.sanitize(html) : html;
         }
 
@@ -1607,14 +1745,14 @@ REGOLE TASSATIVE:
             const carta = document.createElement('div');
             carta.className = 'carta-grafico';
             const legenda = etichette.map(e => typeof e === 'string'
-                ? `<span class="chip"><span class="tratto" data-indice-colore="0" style="background:${coloriCurve()[0]}"></span>${e}</span>`
-                : `<span class="chip"><span class="tratto" data-indice-colore="${e.indiceColore}" style="background:${coloriCurve()[e.indiceColore]}"></span>${e.testo}</span>`
+                ? `<span class="chip"><span class="tratto" data-indice-colore="0" style="background:${coloriCurve()[0]}"></span>${esc(e)}</span>`
+                : `<span class="chip"><span class="tratto" data-indice-colore="${e.indiceColore}" style="background:${coloriCurve()[e.indiceColore]}"></span>${esc(e.testo)}</span>`
             ).join('');
 
             carta.innerHTML = `
                 <header>
-                    <span class="rif">${spec.n ? 'Esercizio ' + spec.n : 'Grafico'}</span>
-                    <span class="tit">${spec.titolo || ''}</span>
+                    <span class="rif">${spec.n ? 'Esercizio ' + esc(spec.n) : 'Grafico'}</span>
+                    <span class="tit">${esc(spec.titolo)}</span>
                 </header>
                 <canvas></canvas>
                 <div class="carta-piede">${legenda}<button class="azzera">rimetti a posto</button></div>`;
@@ -1806,18 +1944,9 @@ per quelli che lo studente non ha svolto):
 non ha risposto a quel numero). Non commentare il blocco nel testo: lo legge il
 programma, non lo studente.`;
 
-        // Estrae il blocco ```esiti dal testo del modello dopo una correzione.
         function estraiEsiti(testo) {
-            const m = testo.match(/```esiti\s*([\s\S]*?)```/);
-            if (!m) return { testo: testo, esiti: [] };
-            let esiti = [];
-            try {
-                const dati = JSON.parse(m[1].trim());
-                if (Array.isArray(dati)) esiti = dati;
-            } catch (err) {
-                console.warn('blocco esiti non leggibile', err);
-            }
-            return { testo: testo.replace(m[0], '').trim(), esiti: esiti };
+            const b = estraiBlocco(testo, 'esiti');
+            return { testo: b.testo, esiti: b.voci };
         }
 
         const REGOLE_SOLUZIONI = `
@@ -1828,21 +1957,14 @@ Dopo il blocco degli esercizi, aggiungi ANCHE questo blocco separato con le solu
 \`\`\`
 Una voce per ogni esercizio. Questo blocco NON viene mai mostrato allo studente: serve solo
 a te per correggere e guidare in seguito, quindi qui puoi scrivere il risultato per intero.
+Dentro il blocco niente LaTeX e niente barre rovesciate: scrivi sqrt(2)/2, 1/3, +infinito.
 Il testo degli esercizi sopra, invece, resta senza risultati ne passaggi: quella e la parte
 che lo studente vede.`;
 
-        // Estrae il blocco ```soluzioni (riservato: non va mai mostrato a schermo).
+        // Riservato: le soluzioni non vanno mai mostrate a schermo.
         function estraiSoluzioni(testo) {
-            const m = testo.match(/```soluzioni\s*([\s\S]*?)```/);
-            if (!m) return { testo: testo, soluzioni: [] };
-            let soluzioni = [];
-            try {
-                const dati = JSON.parse(m[1].trim());
-                if (Array.isArray(dati)) soluzioni = dati;
-            } catch (err) {
-                console.warn('blocco soluzioni non leggibile', err);
-            }
-            return { testo: testo.replace(m[0], '').trim(), soluzioni: soluzioni };
+            const b = estraiBlocco(testo, 'soluzioni');
+            return { testo: b.testo, soluzioni: b.voci };
         }
 
         function soluzioniBlock(soluzioni) {
@@ -2206,6 +2328,13 @@ che lo studente vede.`;
         // aprire e chiudere fisarmoniche e piu lento che scorrere o cercare.
         const sezioniChiuse = new Set();
 
+        // I titoli compaiono in posti dove MathJax non passa: $\mathbb{R}^n$ diventa ℝⁿ.
+        function titoloPiano(t) {
+            return String(t || '').replace(/\$([^$]*)\$/g, (m, f) => f
+                .replace(/\\mathbb\{([NZQRC])\}/g, (x, l) => ({ N: 'ℕ', Z: 'ℤ', Q: 'ℚ', R: 'ℝ', C: 'ℂ' })[l])
+                .replace(/\^n/g, 'ⁿ').replace(/\^2/g, '²').replace(/\^3/g, '³'));
+        }
+
         function normalizza(t) {
             return (t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
         }
@@ -2274,7 +2403,7 @@ che lo studente vede.`;
                     const fatto = completedModules.has(topic.id);
                     btn.innerHTML = `
                         <span class="voce-num">${topic.num || '-'}</span>
-                        <span class="voce-nome" title="${topic.titolo}">${topic.titolo}</span>
+                        <span class="voce-nome" title="${esc(titoloPiano(topic.titolo))}">${esc(titoloPiano(topic.titolo))}</span>
                         <span class="voce-stato">${fatto ? '<i class="fas fa-check visto"></i>' : ''}</span>`;
                     btn.onclick = () => selectTopic(topic, btn);
                     voci.appendChild(btn);
@@ -2286,18 +2415,20 @@ che lo studente vede.`;
         }
 
         function selectTopic(topic, btnElement) {
+            // la preparazione di una prova non riguarda l'argomento: continua in sottofondo
+            [...richieste.keys()].filter(c => c !== 'esame').forEach(annullaRichiesta);
+            chiudiErrorPanel();
             currentTopic = topic;
             currentExercisesContext = "";
             currentSolutions = [];
+            esitiDelSet = {};
             closeGuidedResolution();
             
             if (!document.getElementById('sidebar').classList.contains('-translate-x-full')) {
                 toggleSidebar();
             }
 
-            document.getElementById('current-topic-title').innerText = topic.titolo;
-            document.getElementById('welcome-screen').classList.add('hidden');
-            document.getElementById('workspace').classList.remove('hidden');
+            mostraVista('workspace');
             document.getElementById('theory-container').classList.add('hidden');
             theoryContext = ""; theoryChat = []; renderTheoryChat();
             document.getElementById('exercises-container').classList.add('hidden');
@@ -2313,6 +2444,16 @@ che lo studente vede.`;
             btnElement.classList.add('attiva');
 
             updateCompleteButtonUI();
+        }
+
+        // L'area centrale mostra una cosa sola: il benvenuto, l'argomento scelto o la prova.
+        function mostraVista(nome) {
+            ['welcome-screen', 'workspace', 'esame'].forEach(id =>
+                document.getElementById(id).classList.toggle('hidden', id !== nome));
+            document.getElementById('current-topic-title').innerText =
+                nome === 'esame' ? "Simulazione d'esame"
+                : nome === 'workspace' ? titoloPiano(currentTopic.titolo) : 'Scegli un argomento';
+            aggiornaIntestazioneEsame();
         }
 
         function toggleSidebar() {
@@ -2361,12 +2502,6 @@ che lo studente vede.`;
         };
 
         function updateProgressCounters() {
-            document.getElementById('modules-progress').innerText = `${completedModules.size}/${totalModules}`;
-            const barra = document.getElementById('progress-bar');
-            if (barra && totalModules) {
-                barra.style.width = Math.round((completedModules.size / totalModules) * 100) + '%';
-            }
-
             const perSezione = new Map();
             syllabusGroups.forEach(g => {
                 const voce = perSezione.get(g.sezione) || { fatti: 0, totali: 0 };
@@ -2374,6 +2509,11 @@ che lo studente vede.`;
                 voce.fatti += g.topics.filter(t => completedModules.has(t.id)).length;
                 perSezione.set(g.sezione, voce);
             });
+
+            const fatti = [...perSezione.values()].reduce((n, v) => n + v.fatti, 0);
+            document.getElementById('modules-progress').innerText = `${fatti}/${totalModules}`;
+            const barra = document.getElementById('progress-bar');
+            if (barra && totalModules) barra.style.width = Math.round((fatti / totalModules) * 100) + '%';
 
             const riga = document.getElementById('progress-sezioni');
             if (riga) {
@@ -2393,18 +2533,19 @@ che lo studente vede.`;
         }
 
         // La precisione conta solo gli esercizi che lo studente ha davvero svolto
-        // (esito "giusto" o "sbagliato"); "non_svolto" non entra nel conteggio.
+        // (esito "giusto" o "sbagliato"); "non_svolto" non entra nel conteggio. Se lo studente
+        // ritenta e fa ricorreggere lo stesso set, vale l'ultimo esito di ogni esercizio.
         function registraEsitiCorrezione(esiti) {
-            const valutati = (esiti || []).filter(e => e.esito === 'giusto' || e.esito === 'sbagliato');
-            const giusti = valutati.filter(e => e.esito === 'giusto').length;
+            (esiti || []).forEach(e => {
+                if (e.esito !== 'giusto' && e.esito !== 'sbagliato') return;
+                const prima = esitiDelSet[e.n];
+                if (!prima) stats.totalSubmissions++;
+                if (prima === 'giusto') stats.correct--;
+                if (e.esito === 'giusto') stats.correct++;
+                esitiDelSet[e.n] = e.esito;
+            });
 
-            stats.correct += giusti;
-            stats.totalSubmissions += valutati.length;
-
-            document.getElementById('kpi-correct').innerText = stats.correct;
-            const efficiency = stats.totalSubmissions > 0
-                ? Math.round((stats.correct / stats.totalSubmissions) * 100) : 0;
-            document.getElementById('kpi-efficiency').innerText = `${efficiency}%`;
+            renderKPIs();
             saveStats();
         }
 
@@ -2416,6 +2557,8 @@ che lo studente vede.`;
                 pila.className = 'toast-stack';
                 document.body.appendChild(pila);
             }
+            // piu richieste insieme possono dire la stessa cosa: basta una volta
+            if ([...pila.children].some(t => t.textContent.trim() === message)) return;
             const toast = document.createElement('div');
             toast.className = "toast";
             toast.innerHTML = `<i class="fas fa-circle-info"></i> ${message}`;
@@ -2424,7 +2567,26 @@ che lo studente vede.`;
         }
 
         // --- AI ENGINE (Gemini + Anthropic) ---
-        let richiestaCorrente = null;  // AbortController della fetch in corso, per il bottone Annulla
+        // Una richiesta per volta in ogni pannello ("canale"): cosi un doppio clic non paga
+        // due chiamate, Annulla ferma quella giusta e cambiare argomento le ferma tutte.
+        const richieste = new Map();  // canale -> AbortController
+
+        async function inCanale(canale, lavoro) {
+            if (richieste.has(canale)) { showToast("Un attimo: sto già rispondendo."); return; }
+            const controller = new AbortController();
+            richieste.set(canale, controller);
+            try {
+                await lavoro(controller.signal);
+            } finally {
+                if (richieste.get(canale) === controller) richieste.delete(canale);
+            }
+        }
+
+        function annullaRichiesta(canale) {
+            const controller = richieste.get(canale);
+            richieste.delete(canale);
+            if (controller) controller.abort();
+        }
 
         function mostraErrore(messaggio) {
             document.getElementById('error-panel-text').innerText = messaggio;
@@ -2437,44 +2599,79 @@ che lo studente vede.`;
             document.getElementById('error-panel-wrap').classList.add('hidden');
         }
 
-        function annullaRichiesta() {
-            if (richiestaCorrente) richiestaCorrente.abort();
+        // Errore dell'API con il codice HTTP, per capire se ha senso provare un altro modello.
+        async function erroreHTTP(res) {
+            const corpo = await res.json().catch(() => ({}));
+            const err = new Error((corpo.error && corpo.error.message) || ("HTTP " + res.status));
+            err.stato = res.status;
+            return err;
         }
 
-        async function callAI(userPrompt, systemPromptExtension = "") {
+        const altroModelloAiuta = err => [404, 429].includes(err.stato) || err.stato >= 500 || !!err.vuota;
+
+        function spiegaErrore(provider, model, err) {
+            const chi = provider === 'anthropic' ? 'Anthropic' : 'Google';
+            const chiaveKo = [401, 403].includes(err.stato) || (err.stato === 400 && /api.?key/i.test(err.message));
+            if (chiaveKo) return `${chi} non accetta la chiave. Ricopiala, o creane una nuova, dal pannello "AI attiva". (${err.message})`;
+            if (err.stato === 404) return `Il modello ${model} non esiste più: scegline un altro dal pannello "AI attiva". (${err.message})`;
+            if (err.stato === 429) return provider === 'anthropic'
+                ? `Troppe richieste ravvicinate: aspetta un minuto e riprova. (${err.message})`
+                : `Hai finito le richieste gratuite del minuto o del giorno. Aspetta un minuto; se non basta, il limite giornaliero si azzera intorno alle 9 di mattina. (${err.message})`;
+            if (err.stato >= 500) return `I server di ${chi} sono sovraccarichi. Riprova tra qualche minuto. (${err.message})`;
+            if (err instanceof TypeError) return `Non riesco a raggiungere ${chi}. Controlla la connessione.`;
+            return `Il modello ${model} non ha risposto: ${err.message}`;
+        }
+
+        function chiediChiave() {
+            showToast("Prima serve la chiave API: incollala qui e salva.");
+            apriConfig();
+        }
+
+        async function callAI(userPrompt, systemPromptExtension, segnale, sistema) {
+            if (segnale && segnale.aborted) return null;
             const provider = getProvider();
             const key = getApiKey();
-            const model = getSelectedModel();
+            const scelto = getSelectedModel();
 
-            if (!key) {
-                showToast("Inserisci la chiave API nel pannello a sinistra, poi salva.");
-                return null;
-            }
+            if (!key) { chiediChiave(); return null; }
 
-            const system = baseSystemInstruction + "\n" + systemPromptExtension;
-            const controller = new AbortController();
-            richiestaCorrente = controller;
+            const system = (sistema || baseSystemInstruction) + "\n" + (systemPromptExtension || "");
+            const chiama = provider === 'anthropic' ? callAnthropic : callGemini;
+            // Solo Gemini ha una riserva automatica: sono tutti modelli gratuiti. Con Claude,
+            // che si paga, il modello lo cambia solo lo studente.
+            const daProvare = provider === 'gemini'
+                ? [scelto, ...PROVIDERS.gemini.models.map(m => m.id).filter(id => id !== scelto)]
+                : [scelto];
 
-            try {
-                const esito = provider === 'anthropic'
-                    ? await callAnthropic(key, model, system, userPrompt, controller.signal)
-                    : await callGemini(key, model, system, userPrompt, controller.signal);
-                if (!esito.text) throw new Error("Il modello ha risposto senza testo.");
-                if (esito.troncato) {
-                    showToast("Risposta troncata: rigenera o scegli un modello piu capiente.");
+            chiudiErrorPanel();
+            let primoErrore = null;
+            for (const model of daProvare) {
+                try {
+                    const esito = await chiama(key, model, system, userPrompt, segnale);
+                    if (!esito.text) {
+                        const err = new Error(esito.troncato
+                            ? "ha esaurito lo spazio prima di scrivere la risposta."
+                            : "ha risposto senza testo.");
+                        err.vuota = true;
+                        throw err;
+                    }
+                    if (esito.troncato) showToast("Risposta troncata: rigenera o scegli un altro modello.");
+                    if (model !== scelto) showToast(`${scelto} non è disponibile: ha risposto ${model}.`);
+                    return esito.text;
+                } catch (error) {
+                    if (error.name === 'AbortError') return null;  // annullata: nessun errore da mostrare
+                    console.warn('Chiamata AI fallita:', model, error.message);
+                    primoErrore = primoErrore || error;
+                    if (!altroModelloAiuta(error)) { primoErrore = error; break; }
                 }
-                return esito.text;
-            } catch (error) {
-                if (error.name === 'AbortError') return null;  // annullata dallo studente, nessun errore da mostrare
-                console.error('Chiamata AI fallita:', error);
-                mostraErrore("Il modello " + model + " non ha risposto. Dettaglio: " + error.message +
-                    " — Se leggi 404 il modello e stato dismesso: scegline un altro dal menu a sinistra. " +
-                    "Se leggi 401 o 403 la chiave non e valida. Se leggi 429 hai finito la quota, riprova tra qualche minuto.");
-                return null;
-            } finally {
-                richiestaCorrente = null;
             }
+            mostraErrore(spiegaErrore(provider, scelto, primoErrore));
+            return null;
         }
+
+        // I modelli attuali ragionano prima di scrivere, e quel ragionamento consuma lo stesso
+        // spazio della risposta: con un limite basso il testo esce tagliato o vuoto.
+        const MAX_TOKEN_RISPOSTA = 32000;
 
         async function callGemini(key, model, system, userPrompt, signal) {
             const url = "https://generativelanguage.googleapis.com/v1beta/models/" + model + ":generateContent";
@@ -2484,18 +2681,15 @@ che lo studente vede.`;
                 body: JSON.stringify({
                     contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
                     systemInstruction: { parts: [{ text: system }] },
-                    generationConfig: { maxOutputTokens: 8000 }
+                    generationConfig: { maxOutputTokens: MAX_TOKEN_RISPOSTA }
                 }),
                 signal: signal
             });
-            if (!res.ok) {
-                const err = await res.json().catch(() => ({}));
-                throw new Error((err.error && err.error.message) || ("HTTP " + res.status));
-            }
+            if (!res.ok) throw await erroreHTTP(res);
             const data = await res.json();
             const cand = data.candidates && data.candidates[0];
             const parts = (cand && cand.content && cand.content.parts) || [];
-            const text = parts.map(p => p.text).filter(Boolean).join("\n").trim();
+            const text = parts.filter(p => p.text && !p.thought).map(p => p.text).join("").trim();
             return { text: text, troncato: !!cand && cand.finishReason === 'MAX_TOKENS' };
         }
 
@@ -2510,16 +2704,13 @@ che lo studente vede.`;
                 },
                 body: JSON.stringify({
                     model: model,
-                    max_tokens: 8000,
+                    max_tokens: MAX_TOKEN_RISPOSTA,
                     system: system,
                     messages: [{ role: 'user', content: userPrompt }]
                 }),
                 signal: signal
             });
-            if (!res.ok) {
-                const err = await res.json().catch(() => ({}));
-                throw new Error((err.error && err.error.message) || ("HTTP " + res.status));
-            }
+            if (!res.ok) throw await erroreHTTP(res);
             const data = await res.json();
             const text = (data.content || []).filter(b => b.type === 'text').map(b => b.text).join("\n").trim();
             return { text: text, troncato: data.stop_reason === 'max_tokens' };
@@ -2543,24 +2734,24 @@ che lo studente vede.`;
             }
 
             try {
-                const out = provider === 'anthropic'
+                provider === 'anthropic'
                     ? await callAnthropic(key, model, "Rispondi solo con OK.", "Rispondi solo con la parola OK.")
                     : await callGemini(key, model, "Rispondi solo con OK.", "Rispondi solo con la parola OK.");
                 resultEl.className = "esito esito-ok";
                 resultEl.innerHTML = '<i class="fas fa-check-circle"></i> ' + model + " risponde. Puoi iniziare.";
             } catch (err) {
                 resultEl.className = "esito esito-ko";
-                resultEl.innerHTML = '<i class="fas fa-triangle-exclamation"></i> ' + err.message;
+                resultEl.innerHTML = '<i class="fas fa-triangle-exclamation"></i> ' + esc(spiegaErrore(provider, model, err));
             }
         }
 
         // Lo scheletro di attesa vive dentro al pannello che sta per riempirsi, non su
         // un velo a schermo intero: il resto dell'app resta usabile nel frattempo.
-        function scheletroCaricamento(testo) {
+        function scheletroCaricamento(testo, canale) {
             return `<div class="carico-locale">
                 <div class="puntini"><i></i><i></i><i></i></div>
                 <p>${testo}</p>
-                <button class="link-azione" onclick="annullaRichiesta()"><i class="fas fa-xmark"></i> Annulla</button>
+                <button class="link-azione" onclick="annullaRichiesta('${canale}')"><i class="fas fa-xmark"></i> Annulla</button>
             </div>`;
         }
 
@@ -2570,13 +2761,17 @@ che lo studente vede.`;
         let theoryContext = "";
         let theoryChat = [];
 
-        async function chiediChiarimento(testoPreimpostato) {
+        function chiediChiarimento(testoPreimpostato) {
             const campo = document.getElementById('theory-question');
             const domanda = (testoPreimpostato || campo.value).trim();
             if (!domanda) return;
             if (!theoryContext) { showToast("Chiedi prima una spiegazione della teoria."); return; }
+            inCanale('chiarimento', segnale => rispondiChiarimento(domanda, segnale));
+        }
 
-            campo.value = '';
+        async function rispondiChiarimento(domanda, segnale) {
+            document.getElementById('theory-question').value = '';
+            const chat = theoryChat;  // se si cambia argomento nel frattempo, theoryChat e un'altra
             theoryChat.push({ chi: 'tu', testo: domanda });
             renderTheoryChat();
 
@@ -2598,13 +2793,15 @@ Usa il LaTeX per le formule. Non generare esercizi e non riscrivere tutta la teo
             theoryChat.push({ chi: 'tutor', testo: null });
             renderTheoryChat();
 
-            const risposta = await callAI(prompt, "Stai rispondendo a un dubbio su una spiegazione appena data. Vai dritto al punto.");
+            const risposta = await callAI(prompt, "Stai rispondendo a un dubbio su una spiegazione appena data. Vai dritto al punto.", segnale);
+            if (theoryChat !== chat) return;
 
             theoryChat.pop();
             if (risposta) {
                 theoryChat.push({ chi: 'tutor', testo: risposta });
             } else {
-                theoryChat.pop();
+                theoryChat.pop();  // la domanda torna nel campo, cosi non va riscritta
+                document.getElementById('theory-question').value = domanda;
             }
             renderTheoryChat();
         }
@@ -2616,7 +2813,7 @@ Usa il LaTeX per le formule. Non generare esercizi e non riscrivere tutta la teo
                 const el = document.createElement('div');
                 if (m.chi === 'tu') {
                     el.className = 'domanda';
-                    el.innerHTML = `<span class="chi">Tu</span>${m.testo}`;
+                    el.innerHTML = `<span class="chi">Tu</span>${esc(m.testo)}`;
                 } else if (m.testo === null) {
                     el.className = 'risposta';
                     el.innerHTML = `<span class="chi">Tutor</span><div class="puntini"><i></i><i></i><i></i></div>`;
@@ -2631,13 +2828,17 @@ Usa il LaTeX per le formule. Non generare esercizi e non riscrivere tutta la teo
             if (ultimo) setTimeout(() => ultimo.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 80);
         }
 
-        async function explainTheory() {
-            if (!currentTopic) return;
+        function explainTheory() {
+            if (currentTopic) inCanale('teoria', spiegaTeoria);
+        }
 
+        async function spiegaTeoria(segnale) {
+            const argomento = currentTopic;
+            annullaRichiesta('chiarimento');
             const theoryContainer = document.getElementById('theory-container');
             const theoryContent = document.getElementById('theory-content');
             document.getElementById('theory-graphs').innerHTML = '';
-            theoryContent.innerHTML = scheletroCaricamento("Sto preparando una spiegazione molto semplice della teoria...");
+            theoryContent.innerHTML = scheletroCaricamento("Sto preparando una spiegazione molto semplice della teoria...", 'teoria');
             theoryContainer.classList.remove('hidden');
             theoryContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -2670,7 +2871,8 @@ Struttura la risposta con queste sezioni, tutte obbligatorie:
 ## Un esempio svolto
 ## L'errore che fanno tutti${aggancio}` + REGOLE_GRAFICI;
 
-            const response = await callAI(prompt, "Sei in modalita 'Spiegazione Teoria'. Parla in modo calmo e facilissimo da capire. In questa modalita non si generano esercizi.");
+            const response = await callAI(prompt, "Sei in modalita 'Spiegazione Teoria'. Parla in modo calmo e facilissimo da capire. In questa modalita non si generano esercizi.", segnale);
+            if (currentTopic !== argomento) return;
             if (!response) { theoryContainer.classList.add('hidden'); return; }
 
             const estrattoT = estraiGrafici(response);
@@ -2691,12 +2893,16 @@ Struttura la risposta con queste sezioni, tutte obbligatorie:
             theoryContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        async function generateExercises() {
-            if (!currentTopic) return;
+        function generateExercises() {
+            if (currentTopic) inCanale('esercizi', generaEsercizi);
+        }
 
+        async function generaEsercizi(segnale) {
+            const argomento = currentTopic;
+            annullaRichiesta('correzione');  // riguarderebbe il set che sta per sparire
             const exercisesContainer = document.getElementById('exercises-container');
             const exContent = document.getElementById('exercises-content');
-            exContent.innerHTML = scheletroCaricamento("Generazione di 10 esercizi a difficoltà crescente...");
+            exContent.innerHTML = scheletroCaricamento("Generazione di 10 esercizi a difficoltà crescente...", 'esercizi');
             exercisesContainer.classList.remove('hidden');
             document.getElementById('grafici-container').classList.add('hidden');
             document.getElementById('user-input-container').classList.add('hidden');
@@ -2712,11 +2918,13 @@ Gli esercizi devono essere dello stesso tipo e livello di quelli che lo studente
 NON fornire assolutamente i risultati o i passaggi risolutivi nel testo degli esercizi. Solo il testo matematico degli esercizi.
 Separa un esercizio dal successivo con una riga che contiene solo \`---\`, cosi: testo del primo esercizio, poi una riga con \`---\` da sola, poi il secondo, e cosi via. Niente \`---\` prima del primo esercizio ne dopo l'ultimo.` + REGOLE_GRAFICI + REGOLE_SOLUZIONI;
 
-            const response = await callAI(prompt);
+            const response = await callAI(prompt, "", segnale);
+            if (currentTopic !== argomento) return;
             if (!response) { exercisesContainer.classList.add('hidden'); return; }
 
             const estrattoS = estraiSoluzioni(response);
             currentSolutions = estrattoS.soluzioni;
+            esitiDelSet = {};
 
             const estratto = estraiGrafici(estrattoS.testo);
             currentExercisesContext = estratto.testo;
@@ -2737,16 +2945,19 @@ Separa un esercizio dal successivo con una riga che contiene solo \`---\`, cosi:
             document.getElementById('btn-generate').innerHTML = '<i class="fas fa-rotate"></i> Rigenera 10 Esercizi';
         }
 
-        async function checkAnswers() {
+        function checkAnswers() {
             const userAnswers = document.getElementById('user-answers').value.trim();
             if (!userAnswers) {
                 showToast("Fornisci almeno un tentativo di risposta o spiegazione dei passaggi.");
                 return;
             }
+            inCanale('correzione', segnale => correggiRisposte(userAnswers, segnale));
+        }
 
+        async function correggiRisposte(userAnswers, segnale) {
             const feedbackContainer = document.getElementById('feedback-container');
             const fbContent = document.getElementById('feedback-content');
-            fbContent.innerHTML = scheletroCaricamento("Lettura e correzione in corso con calma...");
+            fbContent.innerHTML = scheletroCaricamento("Lettura e correzione in corso con calma...", 'correzione');
             feedbackContainer.classList.remove('hidden');
             feedbackContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
@@ -2761,8 +2972,8 @@ ${userAnswers}
 
 Fornisci feedback dettagliato e facilissimo da capire. Se un esercizio è errato, spiega in modo elementare dove si è bloccato, ma NON scrivere il risultato corretto. Invita lo studente a riprovare usando parole di incoraggiamento.` + REGOLE_ESITI;
 
-            const response = await callAI(prompt, "Correggi con infinita pazienza. Usa le soluzioni riservate per giudicare con esattezza, ma non regalarle mai allo studente." + soluzioniBlock(currentSolutions) + schedaBlock(await getScheda(currentTopic)));
-            if (!response) { feedbackContainer.classList.add('hidden'); return; }
+            const response = await callAI(prompt, "Correggi con infinita pazienza. Usa le soluzioni riservate per giudicare con esattezza, ma non regalarle mai allo studente." + soluzioniBlock(currentSolutions) + schedaBlock(await getScheda(currentTopic)), segnale);
+            if (segnale.aborted || !response) { feedbackContainer.classList.add('hidden'); return; }
 
             const estrattoF = estraiEsiti(response);
             registraEsitiCorrezione(estrattoF.esiti);
@@ -2788,6 +2999,7 @@ Fornisci feedback dettagliato e facilissimo da capire. Se un esercizio è errato
         }
 
         function closeGuidedResolution() {
+            annullaRichiesta('guida');
             document.getElementById('guided-resolution-container').classList.add('hidden');
             document.getElementById('guided-setup-step').classList.remove('hidden');
             document.getElementById('guided-chat-step').classList.add('hidden');
@@ -2795,7 +3007,11 @@ Fornisci feedback dettagliato e facilissimo da capire. Se un esercizio è errato
             guidedState = { active: false, exerciseNum: null, chatHistory: [] };
         }
 
-        async function startGuidedSession() {
+        function startGuidedSession() {
+            inCanale('guida', iniziaGuida);
+        }
+
+        async function iniziaGuida(segnale) {
             const exNum = document.getElementById('guided-exercise-select').value;
             guidedState.active = true;
             guidedState.exerciseNum = exNum;
@@ -2813,7 +3029,8 @@ ${currentExercisesContext}
 Isola solo quell'esercizio. Qual è il primissimo, minuscolo passo da fare? (es. trovare un denominatore, o riconoscere il limite notevole).
 Fai una domanda semplice allo studente su quel passo e aspetta la sua risposta. Tono amichevole. NON dare calcoli pronti.`;
 
-            const response = await callAI(prompt, `Sei in modalita 'Guida Passo-Passo'. Procedi a passettini minuscoli e semplicissimi. Usa la soluzione riservata dell'esercizio ${exNum} per sapere dove condurre lo studente, ma non rivelarla mai direttamente.` + soluzioniBlock(currentSolutions) + schedaBlock(await getScheda(currentTopic)));
+            const response = await callAI(prompt, `Sei in modalita 'Guida Passo-Passo'. Procedi a passettini minuscoli e semplicissimi. Usa la soluzione riservata dell'esercizio ${exNum} per sapere dove condurre lo studente, ma non rivelarla mai direttamente.` + soluzioniBlock(currentSolutions) + schedaBlock(await getScheda(currentTopic)), segnale);
+            if (!guidedState.active) return;  // pannello chiuso mentre il tutor rispondeva
 
             guidedState.chatHistory.pop();
             if (response) {
@@ -2828,11 +3045,13 @@ Fai una domanda semplice allo studente su quel passo e aspetta la sua risposta. 
             }
         }
 
-        async function sendGuidedStep() {
-            const inputEl = document.getElementById('guided-user-input');
-            const userResponse = inputEl.value.trim();
-            if (!userResponse) return;
+        function sendGuidedStep() {
+            const userResponse = document.getElementById('guided-user-input').value.trim();
+            if (userResponse) inCanale('guida', segnale => proseguiGuida(userResponse, segnale));
+        }
 
+        async function proseguiGuida(userResponse, segnale) {
+            const inputEl = document.getElementById('guided-user-input');
             guidedState.chatHistory.push({ role: 'user', text: userResponse });
             inputEl.value = '';
             renderGuidedChat();
@@ -2842,7 +3061,11 @@ Fai una domanda semplice allo studente su quel passo e aspetta la sua risposta. 
             guidedState.chatHistory.push({ role: 'tutor', text: null });
             renderGuidedChat();
 
-            const prompt = `Stiamo risolvendo l'Esercizio ${guidedState.exerciseNum} passo dopo passo.
+            const prompt = `Stiamo risolvendo l'Esercizio ${guidedState.exerciseNum} passo dopo passo. Il set completo e questo:
+<SetEsercizi>
+${currentExercisesContext}
+</SetEsercizi>
+
 Storico:
 ${logs}
 
@@ -2851,13 +3074,15 @@ Valuta l'ultima risposta.
 - Se è sbagliata, spiegagli dolcemente e semplicemente perché c'è un errore e chiedigli di riprovare quel piccolo calcolo, SENZA svelare il risultato esatto.
 Usa termini quotidiani. Mantieni formattazione LaTeX.`;
 
-            const response = await callAI(prompt, `Sei in modalita 'Guida Passo-Passo'. Un solo passettino alla volta. Pazienza infinita. Usa la soluzione riservata dell'esercizio ${guidedState.exerciseNum} per giudicare ogni passaggio, ma non rivelarla mai direttamente.` + soluzioniBlock(currentSolutions));
+            const response = await callAI(prompt, `Sei in modalita 'Guida Passo-Passo'. Un solo passettino alla volta. Pazienza infinita. Usa la soluzione riservata dell'esercizio ${guidedState.exerciseNum} per giudicare ogni passaggio, ma non rivelarla mai direttamente.` + soluzioniBlock(currentSolutions) + schedaBlock(await getScheda(currentTopic)), segnale);
+            if (!guidedState.active) return;
 
             guidedState.chatHistory.pop();
             if (response) {
                 guidedState.chatHistory.push({ role: 'tutor', text: response });
             } else {
-                guidedState.chatHistory.pop();  // rimuove anche la domanda dello studente: si riprova da capo
+                guidedState.chatHistory.pop();  // il passaggio torna nel campo, pronto da rinviare
+                inputEl.value = userResponse;
             }
             renderGuidedChat();
         }
@@ -2871,13 +3096,13 @@ Usa termini quotidiani. Mantieni formattazione LaTeX.`;
                 if (msg.role === 'tutor' && msg.text === null) {
                     bubble.className = "bolla bolla-tutor bolla-caricamento";
                     bubble.innerHTML = `<div class="puntini"><i></i><i></i><i></i></div>
-                        <button class="link-azione" onclick="annullaRichiesta()"><i class="fas fa-xmark"></i> Annulla</button>`;
+                        <button class="link-azione" onclick="annullaRichiesta('guida')"><i class="fas fa-xmark"></i> Annulla</button>`;
                 } else if (msg.role === 'tutor') {
                     bubble.className = "bolla bolla-tutor tex2jax_process math-content";
                     bubble.innerHTML = `<span class="bolla-chi">Tutor</span>${renderMarkdownConMatematica(msg.text)}`;
                 } else {
                     bubble.className = "bolla bolla-tu";
-                    bubble.innerHTML = `<span class="bolla-chi">Tu</span>${msg.text}`;
+                    bubble.innerHTML = `<span class="bolla-chi">Tu</span>${esc(msg.text)}`;
                 }
                 historyEl.appendChild(bubble);
             });
@@ -2891,6 +3116,630 @@ Usa termini quotidiani. Mantieni formattazione LaTeX.`;
             setTimeout(() => {
                 historyEl.scrollTop = historyEl.scrollHeight;
             }, 100);
+        }
+
+        // ============================================================
+        // SIMULAZIONE D'ESAME
+        // ============================================================
+        // Regole Mercatorum 2026/27: quattro opzioni, un punto per ogni risposta giusta, zero
+        // per quelle sbagliate o lasciate in bianco, sufficienza a 18/30. La domanda della lode
+        // conta solo se tutte le altre sono giuste.
+        const LEZIONI_FINALE = 10;  // le ultime 10 lezioni stanno solo nella prova finale
+        const FORMATI_ESAME = {
+            unica:      { nome: 'Prova unica',      domande: 30, lode: true,  minuti: 45, dove: 'In sede, su tutto il programma.' },
+            intermedia: { nome: 'Prova intermedia', domande: 24, lode: false, minuti: 35, dove: 'Online, senza le ultime 10 lezioni.' },
+            finale:     { nome: 'Prova finale',     domande: 6,  lode: true,  minuti: 15, dove: "In sede dopo l'intermedia, solo sulle ultime 10 lezioni." }
+        };
+        const SOGLIA_ESAME = 18;
+        const SOGLIA_INTERMEDIA = 15;
+        const DOMANDE_PER_LOTTO = 11;
+        const LETTERE = ['A', 'B', 'C', 'D'];
+
+        let sceltaEsame = { formato: 'unica', gruppiEsclusi: new Set(), soloSuperati: false };
+        let preparazione = null;  // { pronte, totali } mentre l'AI scrive le domande
+        let esame = null;         // { fase: 'pronta' | 'corso' | 'finita', formato, domande, risposte, ... }
+        let orologio = null;
+
+        const totaleDomande = f => f.domande + (f.lode ? 1 : 0);
+
+        // --- quali argomenti ---
+        function argomentiDelCorso() {
+            return syllabusGroups.flatMap(g => g.topics
+                .filter(t => !t.base)
+                .map(t => ({ id: t.id, num: +t.num, titolo: t.titolo, gruppo: g.groupName })))
+                .sort((a, b) => a.num - b.num);
+        }
+
+        function argomentiDelFormato(formato) {
+            const tutti = argomentiDelCorso();
+            if (formato === 'intermedia') return tutti.slice(0, -LEZIONI_FINALE);
+            if (formato === 'finale') return tutti.slice(-LEZIONI_FINALE);
+            return tutti;
+        }
+
+        function argomentiScelti() {
+            return argomentiDelFormato(sceltaEsame.formato).filter(a =>
+                !sceltaEsame.gruppiEsclusi.has(a.gruppo) &&
+                (!sceltaEsame.soloSuperati || completedModules.has(a.id)));
+        }
+
+        function mescola(elenco) {
+            const m = [...elenco];
+            for (let i = m.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [m[i], m[j]] = [m[j], m[i]];
+            }
+            return m;
+        }
+
+        // Prima gli argomenti non ancora usciti; se sono pochi si ricomincia il giro.
+        function estraiArgomenti(bacino, quanti, giaPronte) {
+            const uscite = id => giaPronte.filter(d => d.argomento === id).length;
+            const mazzo = mescola(bacino).sort((a, b) => uscite(a.id) - uscite(b.id));
+            return Array.from({ length: quanti }, (_, i) => mazzo[i % mazzo.length])
+                .sort((a, b) => a.num - b.num);
+        }
+
+        // --- scrittura e controllo delle domande ---
+        const SISTEMA_ESAME = `Sei un docente universitario italiano di Analisi Matematica 1 e Algebra lineare, e lavori ai quesiti a risposta multipla di un esame.
+Le <SchedaDelCorso> sono la fonte autorevole: usa la loro notazione, le loro definizioni e i loro metodi. La correttezza matematica viene prima di tutto.
+Rispondi soltanto con l'elenco JSON richiesto, senza testo prima o dopo.`;
+
+        // Quando gli argomenti sono pochi lo stesso finisce in piu lotti: un taglio diverso evita doppioni.
+        const TAGLI = [
+            'le definizioni, le ipotesi e le tesi dei teoremi',
+            'i calcoli brevi',
+            'gli errori tipici, i controesempi e i casi particolari'
+        ];
+
+        async function schedeDelLotto(lotto) {
+            const unici = [...new Map(lotto.map(a => [a.id, a])).values()];
+            const testi = await Promise.all(unici.map(a => getScheda(a)));
+            return testi.map(schedaBlock).join('');
+        }
+
+        function promptDomande(lotto, schede, taglio) {
+            return `Scrivi ${lotto.length} quesiti, uno per ogni voce di questo elenco e nello stesso ordine:
+${lotto.map((a, i) => `${i + 1}. id "${a.id}": ${a.titolo}`).join('\n')}
+${schede}
+COME DEVONO ESSERE
+- Quattro opzioni, una sola giusta. Le altre tre devono essere sbagliate senza ambiguita.
+- Circa meta di teoria (definizioni, ipotesi e tesi dei teoremi, quale affermazione e vera) e meta di calcolo, risolvibile a mano in un minuto e mezzo senza calcolatrice.
+- Le opzioni sbagliate sono gli errori che uno studente fa davvero, con forma e lunghezza simili a quella giusta.
+- Mai "tutte le precedenti" o "nessuna delle precedenti", mai riferimenti alla lettera o alla posizione: l'ordine viene mescolato.
+- Due opzioni non possono essere lo stesso valore scritto in due modi.
+- Scrivi prima lo "svolgimento", risolvendo davvero il quesito, e solo dopo le opzioni.
+- In "perche" spiega in una o due frasi semplici perche quell'opzione e giusta, oppure quale errore porta a sceglierla.
+- Ogni quesito si capisce da solo e chiede una cosa diversa dagli altri.${taglio ? `\n- Altri quesiti sugli stessi argomenti li scrive un collega: tu concentrati su ${taglio}.` : ''}
+
+FORMATO
+Un elenco JSON. Formule in LaTeX tra $...$, con le barre raddoppiate (\\\\frac, \\\\sqrt). Niente a capo dentro i testi.
+[{"argomento":"id","domanda":"...","svolgimento":"...","opzioni":[{"testo":"...","giusta":true,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."}]}]`;
+        }
+
+        function promptControllo(domande, schede) {
+            const testo = domande.map((d, i) => `${i + 1}) ${d.domanda}\n` +
+                d.opzioni.map((o, k) => `${LETTERE[k]}. ${o.testo}`).join('\n')).join('\n\n');
+            return `Risolvi da zero, uno per uno, questi quesiti a risposta multipla.
+${schede}
+<Quesiti>
+${testo}
+</Quesiti>
+
+Per ogni quesito indica la lettera dell'unica opzione giusta. Se nessuna opzione e giusta, se piu di una lo e, o se il testo e ambiguo, scrivi "X".
+Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
+        }
+
+        // Legge un elenco JSON un oggetto alla volta: se la risposta e tagliata o una voce e
+        // scritta male si perde solo quella, non tutte le altre.
+        function leggiOggetti(testo) {
+            const inizio = String(testo || '').search(/\[\s*\{/);
+            if (inizio < 0) return [];
+            const voci = [];
+            let livello = 0, da = 0, dentroStringa = false;
+            for (let i = inizio + 1; i < testo.length; i++) {
+                const c = testo[i];
+                if (dentroStringa) {
+                    if (c === '\\') i++;
+                    else if (c === '"') dentroStringa = false;
+                } else if (c === '"') {
+                    dentroStringa = true;
+                } else if (c === '{') {
+                    if (livello++ === 0) da = i;
+                } else if (c === '}' && livello > 0) {
+                    if (--livello === 0) {
+                        const voce = leggiJSON(testo.slice(da, i + 1));
+                        if (voce) voci.push(voce);
+                    }
+                } else if (c === ']' && livello === 0) {
+                    break;
+                }
+            }
+            return voci;
+        }
+
+        // Un "\n" scritto prima di una lettera sopravvive alla lettura del JSON: fuori dalle
+        // formule e un a capo, dentro potrebbe essere \neq e non si tocca.
+        function pulisciTesto(t) {
+            return String(t == null ? '' : t).split(/(\$[^$]*\$)/)
+                .map((p, i) => i % 2 ? p : p.replace(/\\n/g, '\n')).join('').trim();
+        }
+
+        const impronta = t => t.toLowerCase().replace(/\s+/g, '');
+
+        // Restituisce la domanda pronta all'uso, con le opzioni mescolate, o null se e malfatta.
+        function sistemaDomanda(voce, posizione, lotto, completo) {
+            const nome = String(voce.argomento || '');
+            const argomento = lotto.find(a => a.id === nome || a.titolo === nome) || (completo ? lotto[posizione] : null);
+            const opzioni = (Array.isArray(voce.opzioni) ? voce.opzioni : []).map(o => ({
+                testo: pulisciTesto(o && o.testo),
+                giusta: String(o && o.giusta) === 'true',
+                perche: pulisciTesto(o && o.perche)
+            }));
+            const domanda = pulisciTesto(voce.domanda);
+            const inRegola = argomento && domanda && opzioni.length === 4 &&
+                opzioni.every(o => o.testo) &&
+                opzioni.filter(o => o.giusta).length === 1 &&
+                new Set(opzioni.map(o => impronta(o.testo))).size === 4;
+            if (!inRegola) return null;
+            return {
+                argomento: argomento.id, titolo: argomento.titolo, domanda: domanda,
+                svolgimento: pulisciTesto(voce.svolgimento), opzioni: mescola(opzioni)
+            };
+        }
+
+        // Un lotto: l'AI scrive le domande, poi le risolve di nuovo senza sapere quale opzione
+        // era segnata come giusta. Passano solo quelle su cui le due risposte coincidono.
+        async function preparaLotto(lotto, taglio, segnale) {
+            const schede = await schedeDelLotto(lotto);
+            const scritte = leggiOggetti(await callAI(promptDomande(lotto, schede, taglio), "", segnale, SISTEMA_ESAME));
+            const domande = scritte
+                .map((v, i) => sistemaDomanda(v, i, lotto, scritte.length === lotto.length))
+                .filter(Boolean);
+            if (!domande.length || segnale.aborted) return { domande: [], ricontrollate: true };
+
+            const esiti = leggiOggetti(await callAI(promptControllo(domande, schede), "", segnale, SISTEMA_ESAME));
+            if (!esiti.length) return { domande: domande, ricontrollate: false };
+            const risposta = new Map(esiti.map(e => [+e.n, String(e.risposta || '').trim().toUpperCase()]));
+            return {
+                domande: domande.filter((d, i) => risposta.get(i + 1) === LETTERE[d.opzioni.findIndex(o => o.giusta)]),
+                ricontrollate: true
+            };
+        }
+
+        function preparaProva() {
+            if (!getApiKey()) { chiediChiave(); return; }
+            if (argomentiScelti().length) inCanale('esame', scriviProva);
+        }
+
+        async function scriviProva(segnale) {
+            const nomeFormato = sceltaEsame.formato;
+            const formato = FORMATI_ESAME[nomeFormato];
+            const totali = totaleDomande(formato);
+            const bacino = argomentiScelti();
+            const pronte = [];
+            let ricontrollate = true;
+
+            preparazione = { pronte: 0, totali: totali };
+            renderEsame();
+
+            // Due domande di scorta per ogni giro; il secondo giro serve solo se i controlli
+            // ne hanno scartate di piu.
+            for (let giro = 0; giro < 2 && pronte.length < totali && !segnale.aborted; giro++) {
+                const estratti = estraiArgomenti(bacino, totali - pronte.length + 2, pronte);
+                const quantiLotti = Math.ceil(estratti.length / DOMANDE_PER_LOTTO);
+                const misura = Math.ceil(estratti.length / quantiLotti);
+                const lotti = Array.from({ length: quantiLotti }, (_, i) => estratti.slice(i * misura, (i + 1) * misura));
+                const ripetuti = quantiLotti > 1 && bacino.length < estratti.length;
+
+                await Promise.all(lotti.map(async (lotto, i) => {
+                    const esito = await preparaLotto(lotto, ripetuti ? TAGLI[(i + giro) % TAGLI.length] : '', segnale);
+                    if (!esito.ricontrollate) ricontrollate = false;
+                    esito.domande.forEach(d => {
+                        if (!pronte.some(p => impronta(p.domanda) === impronta(d.domanda))) pronte.push(d);
+                    });
+                    if (segnale.aborted) return;
+                    preparazione.pronte = Math.min(pronte.length, totali);
+                    renderEsame();
+                }));
+                if (!pronte.length) break;  // chiave o quota: il motivo e gia nel pannello d'errore
+            }
+
+            if (segnale.aborted) return;  // ci ha gia pensato annullaPreparazione
+            preparazione = null;
+            if (!pronte.length) { renderEsame(); return; }
+
+            chiudiErrorPanel();
+            const domande = mescola(pronte).slice(0, totali);
+            esame = {
+                fase: 'pronta', formato: nomeFormato, domande: domande,
+                risposte: domande.map(() => null), attuale: 0,
+                lode: formato.lode && domande.length === totali,
+                ricontrollate: ricontrollate
+            };
+            salvaEsame();
+            renderEsame();
+            aggiornaIntestazioneEsame();
+            if (document.getElementById('esame').classList.contains('hidden')) showToast("La prova è pronta: aprila dal pulsante in alto.");
+        }
+
+        function annullaPreparazione() {
+            annullaRichiesta('esame');
+            preparazione = null;
+            renderEsame();
+        }
+
+        // --- svolgimento ---
+        // La prova vive nel browser: se il telefono ricarica la pagina si riparte da dove si era,
+        // con il tempo che nel frattempo e passato davvero.
+        function salvaEsame() {
+            try {
+                if (esame) localStorage.setItem('tutor_simulazione', JSON.stringify(esame));
+                else localStorage.removeItem('tutor_simulazione');
+            } catch (err) { console.warn('prova non salvata', err); }
+        }
+
+        function riprendiEsame() {
+            try { esame = JSON.parse(localStorage.getItem('tutor_simulazione')); } catch (err) { esame = null; }
+            if (esame && !(FORMATI_ESAME[esame.formato] && Array.isArray(esame.domande) && esame.domande.length)) esame = null;
+            if (esame && esame.fase === 'corso') {
+                apriEsame();
+                avviaOrologio();
+            }
+            aggiornaIntestazioneEsame();
+        }
+
+        function apriEsame() {
+            mostraVista('esame');
+            renderEsame();
+            document.getElementById('main-content-area').scrollTop = 0;
+        }
+
+        function chiudiEsame() {
+            mostraVista(currentTopic ? 'workspace' : 'welcome-screen');
+        }
+
+        function iniziaProva() {
+            esame.fase = 'corso';
+            esame.inizio = Date.now();
+            esame.scadenza = esame.inizio + FORMATI_ESAME[esame.formato].minuti * 60000;
+            salvaEsame();
+            apriEsame();
+            avviaOrologio();
+        }
+
+        function avviaOrologio() {
+            clearInterval(orologio);
+            orologio = setInterval(battiOrologio, 1000);
+            battiOrologio();
+        }
+
+        function tempoScritto(ms) {
+            const s = Math.max(0, Math.ceil(ms / 1000));
+            return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+        }
+
+        function battiOrologio() {
+            if (!esame || esame.fase !== 'corso') { clearInterval(orologio); return; }
+            const restano = esame.scadenza - Date.now();
+            if (restano <= 0) { consegnaProva(true); return; }
+            const el = document.getElementById('prova-tempo');
+            if (el) {
+                el.innerText = tempoScritto(restano);
+                el.classList.toggle('poco', restano < 5 * 60000);
+            }
+            aggiornaIntestazioneEsame();
+        }
+
+        function aggiornaIntestazioneEsame() {
+            const inCorso = !!esame && esame.fase === 'corso';
+            const aperta = !document.getElementById('esame').classList.contains('hidden');
+            document.body.classList.toggle('vista-esame', aperta);
+            document.body.classList.toggle('in-prova', inCorso && aperta);
+            document.getElementById('apri-esame-testo').innerText = inCorso
+                ? 'Torna alla prova · ' + tempoScritto(esame.scadenza - Date.now())
+                : "Simulazione d'esame";
+        }
+
+        function rispondi(opzione) {
+            esame.risposte[esame.attuale] = opzione;
+            salvaEsame();
+            renderNumeri();
+        }
+
+        function vaiADomanda(n) {
+            esame.attuale = Math.max(0, Math.min(esame.domande.length - 1, n));
+            salvaEsame();
+            renderEsame();
+            document.getElementById('main-content-area').scrollTop = 0;
+        }
+
+        function chiediConsegna() {
+            const vuote = esame.risposte.filter(r => r === null).length;
+            document.getElementById('consegna-testo').innerText = !vuote
+                ? 'Hai risposto a tutto. Dopo la consegna non puoi più cambiare le risposte.'
+                : (vuote === 1 ? 'Manca una risposta.' : `Mancano ${vuote} risposte.`) +
+                  ' Gli errori non tolgono punti: conviene rispondere sempre, anche andando per esclusione.';
+            mostraConferma(true);
+            document.getElementById('consegna-si').focus();
+        }
+
+        function mostraConferma(si) {
+            document.getElementById('consegna-conferma').classList.toggle('hidden', !si);
+            document.getElementById('btn-consegna').classList.toggle('hidden', si);
+        }
+
+        function consegnaProva(scaduta) {
+            clearInterval(orologio);
+            esame.fase = 'finita';
+            esame.durata = Math.min(Date.now(), esame.scadenza) - esame.inizio;
+            salvaEsame();
+            const v = valutaProva(esame);
+            const storico = leggiStorico();
+            storico.unshift({ quando: Date.now(), formato: esame.formato, voto: v.voto, su: v.su, lode: v.lode });
+            try { localStorage.setItem('tutor_simulazioni_fatte', JSON.stringify(storico.slice(0, 10))); } catch (err) { /* resta solo l'ultima */ }
+            if (scaduta) showToast("Tempo scaduto: ho consegnato io.");
+            if (!document.getElementById('esame').classList.contains('hidden')) apriEsame();
+            aggiornaIntestazioneEsame();
+        }
+
+        function leggiStorico() {
+            try {
+                const s = JSON.parse(localStorage.getItem('tutor_simulazioni_fatte'));
+                return Array.isArray(s) ? s : [];
+            } catch (err) { return []; }
+        }
+
+        // --- valutazione ---
+        const rispostaGiusta = (e, i) => e.risposte[i] !== null && e.domande[i].opzioni[e.risposte[i]].giusta;
+
+        function valutaProva(e) {
+            const su = FORMATI_ESAME[e.formato].domande;
+            const contano = e.domande.length - (e.lode ? 1 : 0);
+            let giuste = 0;
+            for (let i = 0; i < contano; i++) if (rispostaGiusta(e, i)) giuste++;
+            return {
+                giuste: giuste, contano: contano, su: su,
+                // se la prova e uscita piu corta del previsto il voto si riporta in proporzione
+                voto: contano === su ? giuste : Math.round(giuste / contano * su),
+                lode: !!e.lode && giuste === contano && rispostaGiusta(e, contano)
+            };
+        }
+
+        function giudizio(e, v) {
+            if (e.formato === 'intermedia') {
+                if (v.voto < SOGLIA_INTERMEDIA) return { bene: false, testo: `Non basta: per accedere alla prova finale servono almeno ${SOGLIA_INTERMEDIA} risposte giuste su 24.` };
+                const mancano = SOGLIA_ESAME - v.voto;
+                return { bene: true, testo: 'Superata: puoi accedere alla prova finale. ' + (mancano > 0
+                    ? `Lì ti ${mancano === 1 ? 'basterebbe 1 risposta giusta' : `basterebbero ${mancano} risposte giuste`} per arrivare a 18.`
+                    : 'Hai già i punti per il 18: con la finale alzi il voto.') };
+            }
+            if (e.formato === 'finale') {
+                return { bene: v.voto >= SOGLIA_ESAME - SOGLIA_INTERMEDIA, testo: `Questi punti si sommano a quelli dell'intermedia: per il 18 devi averne presi almeno ${Math.max(SOGLIA_INTERMEDIA, SOGLIA_ESAME - v.voto)} su 24.` };
+            }
+            const mancano = SOGLIA_ESAME - v.voto;
+            return mancano > 0
+                ? { bene: false, testo: `Non superata: per il 18 ${mancano === 1 ? 'ti mancava un punto' : `ti mancavano ${mancano} punti`}.` }
+                : { bene: true, testo: 'Superata: la sufficienza è 18.' };
+        }
+
+        // --- schermate ---
+        function renderEsame() {
+            const box = document.getElementById('esame');
+            const fuoco = box.contains(document.activeElement) ? document.activeElement.id : '';
+            box.innerHTML = preparazione ? schermataAttesa()
+                : !esame ? schermataScelta()
+                : esame.fase === 'pronta' ? schermataPronta()
+                : esame.fase === 'corso' ? schermataProva()
+                : schermataEsito();
+            if (esame && esame.fase === 'corso' && !preparazione) { renderNumeri(); battiOrologio(); }
+            const el = fuoco && document.getElementById(fuoco);
+            if (el) el.focus({ preventScroll: true });
+            componiFormule(box);
+        }
+
+        function componiFormule(el) {
+            if (mathJaxPronto()) MathJax.typesetPromise([el]).catch(err => console.warn('MathJax: ' + err.message));
+        }
+
+        function schermataAttesa() {
+            return `<section class="pannello"><div class="carico-locale" role="status">
+                <div class="puntini"><i></i><i></i><i></i></div>
+                <p>Scrivo le domande e le risolvo una seconda volta per controllarle.<br>Pronte ${preparazione.pronte} su ${preparazione.totali}. Può volerci qualche minuto: intanto puoi usare il resto dell'app.</p>
+                <button class="link-azione" onclick="annullaPreparazione()"><i class="fas fa-xmark"></i> Annulla</button>
+            </div></section>`;
+        }
+
+        const durataScritta = f => `${f.domande} domande${f.lode ? ' più la lode' : ''}, ${f.minuti} minuti.`;
+
+        function schermataScelta() {
+            const scelto = sceltaEsame.formato;
+            const possibili = argomentiDelFormato(scelto);
+            if (!possibili.length) {
+                return `<section class="pannello"><h3><i class="fas fa-stopwatch"></i> Simulazione d'esame</h3>
+                    <p class="nota">Le schede del corso non si sono caricate. Controlla la connessione e ricarica la pagina.</p></section>`;
+            }
+            const formati = Object.entries(FORMATI_ESAME).map(([id, f]) => `
+                <label class="scelta-riga">
+                    <input type="radio" name="formato-esame" id="formato-${id}" ${id === scelto ? 'checked' : ''} onchange="cambiaFormato('${id}')">
+                    <span><b>${f.nome}</b><span>${durataScritta(f)}</span><span>${f.dove}</span></span>
+                </label>`).join('');
+
+            const nomiGruppi = [...new Set(possibili.map(a => a.gruppo))];
+            const gruppi = nomiGruppi.map(nome => `
+                <label><input type="checkbox" id="gruppo-${nomiGruppi.indexOf(nome)}" data-gruppo="${esc(nome)}"
+                    ${sceltaEsame.gruppiEsclusi.has(nome) ? '' : 'checked'} onchange="cambiaGruppo(this)">
+                    <span>${esc(nome)} <span class="quanti">(${possibili.filter(a => a.gruppo === nome).length})</span></span></label>`).join('');
+            const superati = possibili.filter(a => completedModules.has(a.id)).length;
+            const quanti = argomentiScelti().length;
+
+            const storico = leggiStorico();
+            const fatte = !storico.length ? '' : `<section class="pannello"><h3><i class="fas fa-clock-rotate-left"></i> Le tue ultime prove</h3>` +
+                storico.map(p => `<div class="ripasso"><span>${FORMATI_ESAME[p.formato] ? FORMATI_ESAME[p.formato].nome : ''}
+                    <small>${new Date(p.quando).toLocaleDateString('it-IT', { day: 'numeric', month: 'long' })}</small></span>
+                    <b>${esc(p.voto)}/${esc(p.su)}${p.lode ? ' e lode' : ''}</b></div>`).join('') + '</section>';
+
+            return `<section class="pannello">
+                <div class="guida-testa"><h3 style="border:none;padding:0;margin:0"><i class="fas fa-stopwatch"></i> Che prova vuoi simulare?</h3>
+                    <button class="chiudi" onclick="chiudiEsame()" aria-label="Chiudi la simulazione">&times;</button></div>
+                <p class="nota" style="margin-top:12px">Quattro opzioni, una sola giusta. Ogni risposta esatta vale un punto e gli errori non ne tolgono.</p>
+                <fieldset class="scelte scelte-formato"><legend class="etichetta">Tipo di prova</legend>${formati}</fieldset>
+                <fieldset class="scelte scelte-gruppi"><legend class="etichetta">Argomenti</legend>${gruppi}
+                    <label class="intera"><input type="checkbox" id="solo-superati" ${sceltaEsame.soloSuperati ? 'checked' : ''}
+                        onchange="sceltaEsame.soloSuperati = this.checked; renderEsame()">
+                        <span>Solo quelli che ho segnato come superati <span class="quanti">(${superati})</span></span></label>
+                </fieldset>
+                <div class="riga-fondo">
+                    <span class="nota" style="margin:0">${quanti ? `Le domande escono da ${quanti === 1 ? 'un argomento' : quanti + ' argomenti'}.`
+                        : sceltaEsame.soloSuperati && !superati ? 'Qui non hai ancora segnato argomenti come superati.' : 'Scegli almeno un argomento.'}</span>
+                    <button id="btn-prepara" class="btn btn-inchiostro" onclick="preparaProva()" ${quanti ? '' : 'disabled style="opacity:.45;cursor:default"'}>
+                        <i class="fas fa-wand-magic-sparkles"></i> Prepara la prova</button>
+                </div>
+            </section>${fatte}`;
+        }
+
+        function cambiaFormato(id) {
+            sceltaEsame.formato = id;
+            renderEsame();
+        }
+
+        function cambiaGruppo(casella) {
+            const nome = casella.dataset.gruppo;
+            if (casella.checked) sceltaEsame.gruppiEsclusi.delete(nome); else sceltaEsame.gruppiEsclusi.add(nome);
+            renderEsame();
+        }
+
+        function schermataPronta() {
+            const f = FORMATI_ESAME[esame.formato];
+            const totali = totaleDomande(f);
+            const n = esame.domande.length;
+            return `<section class="pannello"><h3><i class="fas fa-stopwatch"></i> ${f.nome}: è pronta</h3>
+                <p class="nota">${n < totali ? `${n} domande invece di ${totali}: le altre non hanno superato il controllo. Il voto sarà riportato in proporzione. Hai ${f.minuti} minuti.` : 'Hai ' + durataScritta(f)}
+                    Il tempo parte quando premi Inizia. Durante la prova il prontuario non c'è, come all'esame.</p>
+                <div class="riga-fondo">
+                    <button class="link-azione" onclick="nuovaProva()"><i class="fas fa-xmark"></i> Scartala</button>
+                    <button class="btn btn-inchiostro" onclick="iniziaProva()"><i class="fas fa-play"></i> Inizia</button>
+                </div></section>`;
+        }
+
+        function schermataProva() {
+            const i = esame.attuale, n = esame.domande.length, d = esame.domande[i];
+            const perLode = esame.lode && i === n - 1;
+            return `<section class="pannello">
+                <div class="prova-testa"><span class="etichetta">Domanda ${i + 1} di ${n}${perLode ? ' · lode' : ''}</span>
+                    <span id="prova-tempo" class="prova-tempo" role="timer"></span></div>
+                ${perLode ? '<p class="nota">Conta solo se tutte le altre sono giuste.</p>' : ''}
+                <div id="prova-domanda" class="prova-domanda math-content tex2jax_process">${renderMarkdownConMatematica(d.domanda)}</div>
+                <div class="opzioni" role="radiogroup" aria-labelledby="prova-domanda">${d.opzioni.map((o, k) => `
+                    <label class="opzione"><input type="radio" name="opzione" id="opzione-${k}" ${esame.risposte[i] === k ? 'checked' : ''} onchange="rispondi(${k})">
+                        <span class="lettera">${LETTERE[k]}</span>
+                        <span class="corpo tex2jax_process">${renderMarkdownConMatematica(o.testo, true)}</span></label>`).join('')}
+                </div>
+                <div class="riga-fondo">
+                    <button id="prova-indietro" class="link-azione" onclick="vaiADomanda(${i - 1})" ${i === 0 ? 'style="visibility:hidden"' : ''}><i class="fas fa-arrow-left"></i> Indietro</button>
+                    <button id="prova-avanti" class="btn btn-inchiostro" onclick="vaiADomanda(${i + 1})" ${i === n - 1 ? 'style="visibility:hidden"' : ''}>Avanti <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </section>
+            <section class="pannello">
+                <span class="etichetta" id="prova-conta"></span>
+                <div class="numeri" id="prova-numeri"></div>
+                <div class="riga-fondo" style="justify-content:flex-end">
+                    <button id="btn-consegna" class="btn btn-visto" onclick="chiediConsegna()"><i class="fas fa-check-double"></i> Consegna</button>
+                </div>
+                <div id="consegna-conferma" class="hidden" role="alert">
+                    <p id="consegna-testo" class="nota" style="margin:16px 0 0"></p>
+                    <div class="riga-fondo" style="justify-content:flex-end">
+                        <button class="link-azione" onclick="mostraConferma(false)">Continuo la prova</button>
+                        <button id="consegna-si" class="btn btn-visto" onclick="consegnaProva(false)">Consegna adesso</button>
+                    </div>
+                </div>
+            </section>`;
+        }
+
+        // Si aggiorna da sola a ogni risposta, senza ridisegnare la domanda.
+        function renderNumeri() {
+            const date = esame.risposte.filter(r => r !== null).length;
+            document.getElementById('prova-conta').innerText = `Risposte date: ${date} su ${esame.domande.length}`;
+            document.getElementById('prova-numeri').innerHTML = esame.domande.map((d, i) => {
+                const data = esame.risposte[i] !== null;
+                return `<button class="${data ? 'data' : ''}${i === esame.attuale ? ' qui' : ''}" onclick="vaiADomanda(${i})"
+                    aria-label="Domanda ${i + 1}${data ? ', risposta data' : ', senza risposta'}">${i + 1}</button>`;
+            }).join('');
+        }
+
+        function schermataEsito() {
+            const v = valutaProva(esame), g = giudizio(esame, v), f = FORMATI_ESAME[esame.formato];
+            const indici = esame.domande.map((d, i) => i);
+            const daRivedere = indici.filter(i => !rispostaGiusta(esame, i));
+            const giuste = indici.length - daRivedere.length;
+
+            const perArgomento = new Map();
+            daRivedere.forEach(i => {
+                const d = esame.domande[i];
+                const voce = perArgomento.get(d.argomento) || { id: d.argomento, titolo: d.titolo, errori: 0 };
+                voce.errori++;
+                perArgomento.set(d.argomento, voce);
+            });
+            const ripasso = [...perArgomento.values()].sort((a, b) => b.errori - a.errori).map(a => `
+                <div class="ripasso"><span>${esc(titoloPiano(a.titolo))}<small>${a.errori === 1 ? '1 domanda da rivedere' : a.errori + ' domande da rivedere'}</small></span>
+                    <button class="link-azione" onclick="apriArgomento('${esc(a.id)}')">Ripassa <i class="fas fa-arrow-right"></i></button></div>`).join('');
+
+            return `<section class="pannello">
+                <span class="etichetta">${f.nome} · consegnata in ${tempoScritto(esame.durata)}</span>
+                <p class="voto ${g.bene ? 'bene' : 'male'}">${v.voto}/${v.su}${v.lode ? ' e lode' : ''}</p>
+                <p style="margin:6px 0 4px">${g.testo}</p>
+                <p class="nota">${v.contano !== v.su ? `${v.giuste} giuste su ${v.contano}, riportate in proporzione. ` : ''}${esame.ricontrollate
+                    ? "Le domande le scrive l'AI e ognuna è stata risolta due volte. Se una correzione non ti torna, vale la dispensa."
+                    : "Per alcune domande il secondo controllo non è riuscito: se una correzione non ti torna, confrontala con la dispensa."}</p>
+                <div class="riga-fondo" style="justify-content:flex-end"><button class="btn btn-inchiostro" onclick="nuovaProva()"><i class="fas fa-rotate"></i> Nuova prova</button></div>
+            </section>
+            ${ripasso ? `<section class="pannello"><h3><i class="fas fa-list-check"></i> Cosa ripassare</h3>${ripasso}</section>` : ''}
+            ${daRivedere.length ? `<section class="pannello"><h3><i class="fas fa-magnifying-glass"></i> Le domande da rivedere</h3>${daRivedere.map(cartaRevisione).join('')}</section>` : ''}
+            ${giuste ? `<section class="pannello prova-altre"><details ontoggle="mostraGiuste(this)"><summary>${giuste === 1 ? 'Rivedi anche quella giusta' : `Rivedi anche le ${giuste} giuste`}</summary><div></div></details></section>` : ''}`;
+        }
+
+        // Le giuste si disegnano solo se servono: sono tante e piene di formule.
+        function mostraGiuste(details) {
+            const posto = details.querySelector('div');
+            if (!details.open || posto.innerHTML) return;
+            posto.innerHTML = esame.domande.map((d, i) => rispostaGiusta(esame, i) ? cartaRevisione(i) : '').join('');
+            componiFormule(posto);
+        }
+
+        function cartaRevisione(i) {
+            const d = esame.domande[i], data = esame.risposte[i];
+            const opzioni = d.opzioni.map((o, k) => {
+                const segno = o.giusta ? (k === data ? 'La tua risposta, giusta' : 'La risposta giusta') : k === data ? 'La tua risposta' : '';
+                return `<div class="opzione ${o.giusta ? 'e-giusta' : k === data ? 'e-sbagliata' : ''}">
+                    <span class="lettera">${LETTERE[k]}</span>
+                    <div class="corpo">${segno ? `<div class="segno">${segno}</div>` : ''}${renderMarkdownConMatematica(o.testo, true)}
+                        ${o.perche ? `<div class="perche">${renderMarkdownConMatematica(o.perche, true)}</div>` : ''}</div></div>`;
+            }).join('');
+            return `<div class="revisione math-content tex2jax_process">
+                <span class="etichetta">Domanda ${i + 1} · ${esc(titoloPiano(d.titolo))}${data === null ? ' · senza risposta' : ''}</span>
+                <div class="prova-domanda" style="margin-top:9px">${renderMarkdownConMatematica(d.domanda)}</div>
+                <div class="opzioni">${opzioni}</div>
+                ${d.svolgimento ? `<div class="svolgimento"><b>Come si risolve.</b> ${renderMarkdownConMatematica(d.svolgimento, true)}</div>` : ''}
+            </div>`;
+        }
+
+        function nuovaProva() {
+            esame = null;
+            salvaEsame();
+            apriEsame();
+        }
+
+        // Dal risultato all'argomento: l'esito resta li, riapribile dal pulsante in alto.
+        function apriArgomento(id) {
+            const topic = syllabusGroups.flatMap(g => g.topics).find(t => t.id === id);
+            if (!topic) return;
+            document.getElementById('cerca-modulo').value = '';
+            sezioniChiuse.clear();
+            currentTopic = topic;
+            renderSidebar();
+            selectTopic(topic, document.querySelector('.voce.attiva'));
+            document.querySelector('.voce.attiva').scrollIntoView({ block: 'center' });
+            document.getElementById('main-content-area').scrollTop = 0;
         }
     
 </script>

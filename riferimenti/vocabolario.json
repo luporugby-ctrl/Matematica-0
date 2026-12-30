@@ -2,8 +2,13 @@
   "nota": "Vocabolario del corso. Ogni voce: termine, simbolo (opzionale), significato, esempio (opzionale). Aggiungi voci qui, l'app le carica da sola.",
   "voci": [
     {
+      "termine": "Angoli associati",
+      "significato": "Le regole che riconducono un angolo qualsiasi al primo quadrante, dove i valori si sanno a memoria.",
+      "esempio": "$\\sin(\\pi - x) = \\sin x$"
+    },
+    {
       "termine": "Angoli notevoli",
-      "significato": "I valori di seno e coseno che vanno saputi a memoria, perche compaiono nel risultato finale di quasi tutti gli esercizi trigonometrici.",
+      "significato": "I valori di seno e coseno che vanno saputi a memoria, perché compaiono nel risultato finale di quasi tutti gli esercizi trigonometrici.",
       "esempio": "$\\sin\\frac{\\pi}{3} = \\frac{\\sqrt{3}}{2}$, $\\cos\\pi = -1$"
     },
     {
@@ -15,7 +20,7 @@
     {
       "termine": "Arcotangente",
       "simbolo": "$\\arctan x$",
-      "significato": "L'inversa della tangente: dato un valore, restituisce l'angolo che lo produce. E limitata tra $-\\frac{\\pi}{2}$ e $\\frac{\\pi}{2}$.",
+      "significato": "L'inversa della tangente: dato un valore, restituisce l'angolo che lo produce. È limitata tra $-\\frac{\\pi}{2}$ e $\\frac{\\pi}{2}$.",
       "esempio": "$\\arctan x \\to \\frac{\\pi}{2}$ per $x \\to +\\infty$."
     },
     {
@@ -26,25 +31,25 @@
     },
     {
       "termine": "Asintoto",
-      "significato": "Una retta a cui il grafico si avvicina indefinitamente senza toccarla. Puo essere verticale, orizzontale o obliquo.",
-      "esempio": "$y = 0$ e asintoto orizzontale per $\\frac{1}{x}$."
+      "significato": "Una retta a cui il grafico si avvicina indefinitamente. Può anche toccarla o attraversarla: conta solo che la distanza tenda a zero. Può essere verticale, orizzontale o obliquo.",
+      "esempio": "$y = 0$ è asintoto orizzontale per $\\frac{1}{x}$."
     },
     {
       "termine": "Assolutamente convergente",
-      "significato": "Converge anche la serie dei valori assoluti. E una condizione piu forte: se vale, la serie converge di sicuro."
+      "significato": "Converge anche la serie dei valori assoluti. È una condizione più forte: se vale, la serie converge di sicuro."
     },
     {
       "termine": "Biiettiva",
-      "significato": "Iniettiva e suriettiva insieme. E la condizione per poter costruire la funzione inversa."
+      "significato": "Iniettiva e suriettiva insieme. È la condizione per poter costruire la funzione inversa."
     },
     {
       "termine": "Codominio",
-      "significato": "L'insieme dei valori che la funzione puo restituire in uscita."
+      "significato": "L'insieme dei valori che la funzione può restituire in uscita."
     },
     {
       "termine": "Coefficiente angolare",
       "simbolo": "$m$",
-      "significato": "La pendenza di una retta: di quanto sale la y quando la x avanza di 1. Nella retta $y = mx + q$ e proprio la derivata.",
+      "significato": "La pendenza di una retta: di quanto sale la y quando la x avanza di 1. Nella retta $y = mx + q$ è proprio la derivata.",
       "esempio": "In $y = 3x + 2$ vale 3."
     },
     {
@@ -54,21 +59,26 @@
       "esempio": "$\\binom{n}{k} = \\frac{n!}{k!(n-k)!}$"
     },
     {
-      "termine": "Concavita",
-      "significato": "Come si curva il grafico: verso l'alto se la derivata seconda e positiva, verso il basso se e negativa."
+      "termine": "Concavità",
+      "significato": "Come si curva il grafico: verso l'alto se la derivata seconda è positiva, verso il basso se è negativa."
     },
     {
       "termine": "Condizione necessaria",
-      "significato": "Se una serie converge allora il termine generale tende a zero. Attenzione al verso: non basta che tenda a zero perche la serie converga.",
+      "significato": "Se una serie converge allora il termine generale tende a zero. Attenzione al verso: non basta che tenda a zero perché la serie converga.",
       "esempio": "La serie armonica $\\sum \\frac{1}{n}$ ha termine che tende a zero ma diverge."
     },
     {
       "termine": "Condizione necessaria e sufficiente",
-      "significato": "Necessaria: senza di essa la tesi non puo valere. Sufficiente: se c'e, la tesi vale di sicuro. Non e detto che una condizione sia entrambe."
+      "significato": "Necessaria: senza di essa la tesi non può valere. Sufficiente: se c'è, la tesi vale di sicuro. Non è detto che una condizione sia entrambe."
     },
     {
-      "termine": "Continuita",
-      "significato": "Una funzione e continua in un punto se il limite in quel punto coincide con il valore che assume li. In pratica: il grafico non fa salti."
+      "termine": "Continuità",
+      "significato": "Una funzione è continua in un punto se il limite in quel punto coincide con il valore che assume lì. In pratica: il grafico non fa salti."
+    },
+    {
+      "termine": "Controesempio",
+      "significato": "Un caso concreto che mostra che un'affermazione è falsa. Ne basta uno per far cadere una regola generale.",
+      "esempio": "$|x|$ è continua ma non derivabile in $0$: quindi la continuità non implica la derivabilità."
     },
     {
       "termine": "Converge",
@@ -76,7 +86,7 @@
     },
     {
       "termine": "Criterio del rapporto",
-      "significato": "Si guarda $\\frac{a_{n+1}}{a_n}$: se il limite e minore di 1 la serie converge, se e maggiore diverge. Utile con fattoriali ed esponenziali."
+      "significato": "Si guarda $\\frac{a_{n+1}}{a_n}$: se il limite è minore di 1 la serie converge, se è maggiore diverge. Utile con fattoriali ed esponenziali."
     },
     {
       "termine": "Criterio della radice",
@@ -89,17 +99,17 @@
     },
     {
       "termine": "De l'Hopital",
-      "significato": "Regola per sciogliere $\\frac{0}{0}$ e $\\frac{\\infty}{\\infty}$: si derivano separatamente numeratore e denominatore e si riprova. Non e una divisione di frazioni: le derivate si fanno una sopra e una sotto."
+      "significato": "Regola per sciogliere $\\frac{0}{0}$ e $\\frac{\\infty}{\\infty}$: si derivano separatamente numeratore e denominatore e si riprova. Non è una divisione di frazioni: le derivate si fanno una sopra e una sotto."
     },
     {
       "termine": "Definitivamente",
-      "significato": "Da un certo punto in poi. Una proprieta vale definitivamente se e vera per tutti gli indici oltre un certo $n_0$, e non importa cosa succede prima.",
-      "esempio": "$a_n = n - 100$ e definitivamente positiva: lo diventa da $n = 101$."
+      "significato": "Da un certo punto in poi. Una proprietà vale definitivamente se è vera per tutti gli indici oltre un certo $n_0$, e non importa cosa succede prima.",
+      "esempio": "$a_n = n - 100$ è definitivamente positiva: lo diventa da $n = 101$."
     },
     {
       "termine": "Derivata",
       "simbolo": "$f'(x)$",
-      "significato": "La pendenza della funzione in un punto: quanto cresce o cala in quell'istante. E il limite del rapporto incrementale."
+      "significato": "La pendenza della funzione in un punto: quanto cresce o cala in quell'istante. È il limite del rapporto incrementale."
     },
     {
       "termine": "Derivata seconda",
@@ -113,23 +123,23 @@
     {
       "termine": "Dominio",
       "significato": "L'insieme dei valori di x per cui la funzione ha senso. Fuori dal dominio la funzione non esiste.",
-      "esempio": "Il dominio di $\\log x$ e $x > 0$."
+      "esempio": "Il dominio di $\\log x$ è $x > 0$."
     },
     {
       "termine": "Fattoriale",
       "simbolo": "$n!$",
-      "significato": "Il prodotto di tutti i numeri interi da 1 fino a n. Cresce piu in fretta di qualsiasi esponenziale.",
+      "significato": "Il prodotto di tutti i numeri interi da 1 fino a n. Cresce più in fretta di qualsiasi esponenziale.",
       "esempio": "$5! = 120$. Per convenzione $0! = 1$."
     },
     {
       "termine": "Flesso",
-      "significato": "Il punto dove la concavita cambia verso. Si cerca dove la derivata seconda si annulla."
+      "significato": "Il punto dove la concavità cambia verso. Si cerca dove la derivata seconda si annulla."
     },
     {
       "termine": "Forma indeterminata",
       "simbolo": "$\\frac{0}{0}$, $\\frac{\\infty}{\\infty}$, $\\infty - \\infty$, $0 \\cdot \\infty$, $1^\\infty$, $0^0$, $\\infty^0$",
-      "significato": "Un risultato che non dice nulla: da solo puo valere qualsiasi cosa. Va sciolto con un metodo (raccoglimento, limiti notevoli, De l'Hopital).",
-      "esempio": "$\\frac{\\sin x}{x}$ in $x \\to 0$ e $\\frac{0}{0}$, ma il limite vale 1."
+      "significato": "Un risultato che non dice nulla: da solo può valere qualsiasi cosa. Va sciolto con un metodo (raccoglimento, limiti notevoli, De l'Hopital).",
+      "esempio": "$\\frac{\\sin x}{x}$ in $x \\to 0$ è $\\frac{0}{0}$, ma il limite vale 1."
     },
     {
       "termine": "Funzione composta",
@@ -139,7 +149,7 @@
     {
       "termine": "Funzione inversa",
       "simbolo": "$f^{-1}$",
-      "significato": "Fa il percorso al contrario: dato il risultato, restituisce l'input di partenza. Il suo grafico e il riflesso di quello di f rispetto alla bisettrice."
+      "significato": "Fa il percorso al contrario: dato il risultato, restituisce l'input di partenza. Il suo grafico è il riflesso di quello di f rispetto alla bisettrice."
     },
     {
       "termine": "Immagine",
@@ -147,12 +157,12 @@
     },
     {
       "termine": "Infinitesimo",
-      "significato": "Una quantita che tende a zero. Non e zero: ci sta andando.",
-      "esempio": "$\\frac{1}{n}$ e infinitesima."
+      "significato": "Una quantità che tende a zero. Non è zero: ci sta andando.",
+      "esempio": "$\\frac{1}{n}$ è infinitesima."
     },
     {
       "termine": "Infinito (di ordine)",
-      "significato": "Quanto in fretta una quantita esplode. Serve a capire chi vince in una forma indeterminata: il logaritmo perde contro la potenza, la potenza perde contro l'esponenziale, l'esponenziale perde contro il fattoriale.",
+      "significato": "Quanto in fretta una quantità esplode. Serve a capire chi vince in una forma indeterminata: il logaritmo perde contro la potenza, la potenza perde contro l'esponenziale, l'esponenziale perde contro il fattoriale.",
       "esempio": "$\\log n \\ll n^k \\ll a^n \\ll n!$"
     },
     {
@@ -162,16 +172,16 @@
     {
       "termine": "Integrale definito",
       "simbolo": "$\\int_a^b f(x)\\,dx$",
-      "significato": "L'area con segno sotto il grafico tra a e b. Il risultato e un numero."
+      "significato": "L'area con segno sotto il grafico tra a e b. Il risultato è un numero."
     },
     {
       "termine": "Integrale improprio",
-      "significato": "Un integrale in cui l'intervallo e infinito oppure la funzione esplode dentro l'intervallo. Si calcola con un limite."
+      "significato": "Un integrale in cui l'intervallo è infinito oppure la funzione esplode dentro l'intervallo. Si calcola con un limite."
     },
     {
       "termine": "Integrale indefinito",
       "simbolo": "$\\int f(x)\\,dx$",
-      "significato": "L'insieme di tutte le primitive. Il risultato e una famiglia di funzioni, per questo si scrive $+\\,c$."
+      "significato": "L'insieme di tutte le primitive. Il risultato è una famiglia di funzioni, per questo si scrive $+\\,c$."
     },
     {
       "termine": "Integrazione per parti",
@@ -180,29 +190,29 @@
     },
     {
       "termine": "Integrazione per sostituzione",
-      "significato": "Si cambia variabile per far diventare l'integrale piu semplice, ricordandosi di cambiare anche il differenziale e gli estremi."
+      "significato": "Si cambia variabile per far diventare l'integrale più semplice, ricordandosi di cambiare anche il differenziale e gli estremi."
     },
     {
       "termine": "Intorno",
-      "significato": "Una zona attorno a un punto, per quanto piccola. Quasi tutte le definizioni di limite dicono in realta: prendi un intorno abbastanza stretto e da li in poi succede questo."
+      "significato": "Una zona attorno a un punto, per quanto piccola. Quasi tutte le definizioni di limite dicono in realtà: prendi un intorno abbastanza stretto e da lì in poi succede questo."
     },
     {
       "termine": "Ipotesi e tesi",
-      "significato": "L'ipotesi e cio che si da per vero, la tesi cio che si vuole dimostrare. Se un teorema non funziona, quasi sempre e perche manca un'ipotesi."
+      "significato": "L'ipotesi è ciò che si dà per vero, la tesi ciò che si vuole dimostrare. Se un teorema non funziona, quasi sempre è perché manca un'ipotesi."
     },
     {
       "termine": "Irregolare",
       "significato": "Non converge e non diverge: continua a oscillare senza decidersi.",
-      "esempio": "$a_n = (-1)^n$ e irregolare."
+      "esempio": "$a_n = (-1)^n$ è irregolare."
     },
     {
       "termine": "Limitata",
       "significato": "Una successione o funzione che resta chiusa dentro due valori, senza mai scappare all'infinito.",
-      "esempio": "$\\sin x$ e limitata: sta sempre tra $-1$ e $1$."
+      "esempio": "$\\sin x$ è limitata: sta sempre tra $-1$ e $1$."
     },
     {
       "termine": "Limite notevole",
-      "significato": "Un limite standard il cui valore si impara a memoria e si riusa come mattoncino dentro limiti piu complicati.",
+      "significato": "Un limite standard il cui valore si impara a memoria e si riusa come mattoncino dentro limiti più complicati.",
       "esempio": "$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1$"
     },
     {
@@ -212,21 +222,21 @@
     },
     {
       "termine": "Maggiorare",
-      "significato": "Trovare qualcosa di piu grande che sia piu facile da studiare. Serve a dire: se il piu grande va a zero, a maggior ragione ci va il mio.",
+      "significato": "Trovare qualcosa di più grande che sia più facile da studiare. Serve a dire: se il più grande va a zero, a maggior ragione ci va il mio.",
       "esempio": "$|\\sin n| \\le 1$, quindi $\\left|\\frac{\\sin n}{n}\\right| \\le \\frac{1}{n}$."
     },
     {
       "termine": "Massimo / minimo relativo",
-      "significato": "Il piu alto o il piu basso rispetto ai punti vicini, non necessariamente in tutto il dominio."
+      "significato": "Il più alto o il più basso rispetto ai punti vicini, non necessariamente in tutto il dominio."
     },
     {
       "termine": "Minorare",
-      "significato": "L'opposto di maggiorare: trovare qualcosa di piu piccolo. Se il piu piccolo esplode all'infinito, esplode anche il mio.",
+      "significato": "L'opposto di maggiorare: trovare qualcosa di più piccolo. Se il più piccolo esplode all'infinito, esplode anche il mio.",
       "esempio": "$n + \\cos n \\ge n - 1$, e $n - 1 \\to +\\infty$."
     },
     {
       "termine": "Monotona",
-      "significato": "Che va sempre nella stessa direzione: o sempre su (crescente) o sempre giu (decrescente), senza tornare indietro."
+      "significato": "Che va sempre nella stessa direzione: o sempre su (crescente) o sempre giù (decrescente), senza tornare indietro."
     },
     {
       "termine": "Numero di Nepero",
@@ -235,13 +245,13 @@
     },
     {
       "termine": "Pari / dispari",
-      "significato": "Pari se $f(-x) = f(x)$, cioe simmetrica rispetto all'asse y. Dispari se $f(-x) = -f(x)$, simmetrica rispetto all'origine.",
-      "esempio": "$\\cos x$ e pari, $\\sin x$ e dispari."
+      "significato": "Pari se $f(-x) = f(x)$, cioè simmetrica rispetto all'asse y. Dispari se $f(-x) = -f(x)$, simmetrica rispetto all'origine.",
+      "esempio": "$\\cos x$ è pari, $\\sin x$ è dispari."
     },
     {
       "termine": "Parte intera",
       "simbolo": "$\\lfloor x \\rfloor$",
-      "significato": "Il piu grande intero che non supera x.",
+      "significato": "Il più grande intero che non supera x.",
       "esempio": "$\\lfloor 2{,}7 \\rfloor = 2$"
     },
     {
@@ -254,14 +264,19 @@
       "significato": "I due quantificatori. L'ordine in cui compaiono cambia tutto: in $\\forall \\epsilon\\ \\exists n_0$ l'indice $n_0$ dipende da $\\epsilon$."
     },
     {
+      "termine": "Periodicità",
+      "significato": "Una funzione è periodica se si ripete identica a intervalli regolari. Seno e coseno hanno periodo $2\\pi$, la tangente $\\pi$. Basta studiarne un periodo per conoscerla tutta.",
+      "esempio": "$\\sin(x + 2\\pi) = \\sin x$"
+    },
+    {
       "termine": "Polinomio di Taylor",
-      "significato": "L'approssimazione di una funzione con un polinomio costruito sulle sue derivate in un punto. Piu gradi si usano, meglio approssima li vicino."
+      "significato": "L'approssimazione di una funzione con un polinomio costruito sulle sue derivate in un punto. Più gradi si usano, meglio approssima lì vicino."
     },
     {
       "termine": "Primitiva",
       "simbolo": "$F(x)$",
-      "significato": "Una funzione la cui derivata e quella di partenza. Andare all'indietro rispetto alla derivata.",
-      "esempio": "Una primitiva di $2x$ e $x^2$."
+      "significato": "Una funzione la cui derivata è quella di partenza. Andare all'indietro rispetto alla derivata.",
+      "esempio": "Una primitiva di $2x$ è $x^2$."
     },
     {
       "termine": "Prodotti notevoli",
@@ -270,27 +285,41 @@
     },
     {
       "termine": "Prostaferesi",
-      "significato": "Le formule che trasformano una differenza di seni o coseni in un prodotto. Servono nel rapporto incrementale, perche un prodotto si semplifica mentre una differenza no.",
+      "significato": "Le formule che trasformano una differenza di seni o coseni in un prodotto. Servono nel rapporto incrementale, perché un prodotto si semplifica mentre una differenza no.",
       "esempio": "$\\sin x - \\sin x_0 = 2\\sin\\frac{x-x_0}{2}\\cos\\frac{x+x_0}{2}$"
     },
     {
       "termine": "Punto stazionario",
-      "significato": "Un punto dove la derivata si annulla. Puo essere un massimo, un minimo, oppure nessuno dei due (flesso a tangente orizzontale)."
+      "significato": "Un punto dove la derivata si annulla. Può essere un massimo, un minimo, oppure nessuno dei due (flesso a tangente orizzontale)."
+    },
+    {
+      "termine": "Quadrante",
+      "significato": "Uno dei quattro settori in cui gli assi dividono il piano. Serve a stabilire il segno di seno, coseno e tangente senza rifare i conti."
     },
     {
       "termine": "Raccoglimento a fattor comune",
-      "significato": "Mettere in evidenza un fattore presente in tutti i termini, per poterlo semplificare. Nel rapporto incrementale e il passaggio che elimina la h al denominatore.",
+      "significato": "Mettere in evidenza un fattore presente in tutti i termini, per poterlo semplificare. Nel rapporto incrementale è il passaggio che elimina la h al denominatore.",
       "esempio": "$\\frac{h(2x_0+h)}{h} = 2x_0 + h$"
+    },
+    {
+      "termine": "Radiante",
+      "significato": "L'unità di misura degli angoli usata in Analisi: un giro intero è $2\\pi$. I limiti notevoli e le derivate trigonometriche valgono solo in radianti.",
+      "esempio": "$180° = \\pi$, $90° = \\frac{\\pi}{2}$"
     },
     {
       "termine": "Rapporto incrementale",
       "simbolo": "$\\frac{f(x+h)-f(x)}{h}$",
-      "significato": "La pendenza media tra due punti vicini. La derivata e il suo limite per $h \\to 0$."
+      "significato": "La pendenza media tra due punti vicini. La derivata è il suo limite per $h \\to 0$."
     },
     {
       "termine": "Regola della catena",
-      "significato": "Come si deriva una funzione dentro un'altra: si deriva quella esterna lasciando l'argomento com'e, poi si moltiplica per la derivata dell'argomento.",
+      "significato": "Come si deriva una funzione dentro un'altra: si deriva quella esterna lasciando l'argomento com'è, poi si moltiplica per la derivata dell'argomento.",
       "esempio": "$[\\sin(3x)]' = \\cos(3x) \\cdot 3$"
+    },
+    {
+      "termine": "Relazione fondamentale",
+      "simbolo": "$\\sin^2 x + \\cos^2 x = 1$",
+      "significato": "Da una funzione trigonometrica si ricava l'altra. È il teorema di Pitagora sulla circonferenza di raggio 1."
     },
     {
       "termine": "Se e solo se",
@@ -310,7 +339,7 @@
     {
       "termine": "Serie armonica generalizzata",
       "simbolo": "$\\sum \\frac{1}{n^\\alpha}$",
-      "significato": "Converge se $\\alpha > 1$, diverge se $\\alpha \\le 1$. E il metro di paragone per il criterio del confronto."
+      "significato": "Converge se $\\alpha > 1$, diverge se $\\alpha \\le 1$. È il metro di paragone per il criterio del confronto."
     },
     {
       "termine": "Serie geometrica",
@@ -351,7 +380,7 @@
     {
       "termine": "Tendere a",
       "simbolo": "$x \\to 3$",
-      "significato": "La x si avvicina sempre di piu a 3 senza per forza arrivarci. Non stiamo calcolando il valore in 3: stiamo guardando dove va a finire la funzione mentre ci si avvicina.",
+      "significato": "La x si avvicina sempre di più a 3 senza per forza arrivarci. Non stiamo calcolando il valore in 3: stiamo guardando dove va a finire la funzione mentre ci si avvicina.",
       "esempio": "$x \\to 0^+$ vuol dire che ci si avvicina a zero venendo dai numeri positivi."
     },
     {
@@ -360,7 +389,7 @@
     },
     {
       "termine": "Teorema dei carabinieri",
-      "significato": "Se la tua funzione e schiacciata tra due funzioni che tendono allo stesso valore, e costretta a tendere li anche lei.",
+      "significato": "Se la tua funzione è schiacciata tra due funzioni che tendono allo stesso valore, è costretta a tendere lì anche lei.",
       "esempio": "Da $-\\frac{1}{n} \\le \\frac{\\sin n}{n} \\le \\frac{1}{n}$ segue che il limite e 0."
     },
     {
@@ -369,7 +398,7 @@
     },
     {
       "termine": "Teorema di Rolle",
-      "significato": "Se una funzione continua e derivabile assume lo stesso valore agli estremi, in mezzo c'e almeno un punto a derivata nulla."
+      "significato": "Se una funzione continua e derivabile assume lo stesso valore agli estremi, in mezzo c'è almeno un punto a derivata nulla."
     },
     {
       "termine": "Teorema di Weierstrass",
@@ -387,7 +416,7 @@
     {
       "termine": "Valore assoluto",
       "simbolo": "$|x|$",
-      "significato": "La distanza di x da zero, sempre positiva. Nelle disuguaglianze si spezza in due casi.",
+      "significato": "La distanza di x da zero, mai negativa (vale zero solo in $x = 0$). Nelle disuguaglianze si spezza in due casi.",
       "esempio": "$|x| < 3$ significa $-3 < x < 3$."
     }
   ]

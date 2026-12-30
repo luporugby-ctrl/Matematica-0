@@ -40,8 +40,8 @@ MAX_PAGINE = 60          # limite di sicurezza per dispensa
 PAUSA = 2.0              # secondi tra una dispensa e l'altra, per non sbattere sui rate limit
 
 MODELLI = {
-    "gemini": "gemini-3.1-flash-lite",
-    "anthropic": "claude-haiku-4-5-20251001",
+    "gemini": "gemini-3.5-flash-lite",
+    "anthropic": "claude-haiku-5-5",
 }
 
 RESIDUO = "Da ordinare"
@@ -190,7 +190,8 @@ def chiama_anthropic(chiave, modello, tipo, contenuto):
                 "data": base64.b64encode(img).decode()}})
     blocchi.append({"type": "text", "text": PROMPT})
 
-    corpo = json.dumps({"model": modello, "max_tokens": 3000,
+    corpo = json.dumps({"model": modello, "max_tokens": 16000,  # comprende il ragionamento del modello
+                       
                         "messages": [{"role": "user", "content": blocchi}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages",
                                  data=corpo, headers={

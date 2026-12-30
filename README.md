@@ -24,14 +24,17 @@ selezioni un argomento, carica `schede/<id>.md`.
   "titolo": "Analisi 1 (L-9)",
   "gruppi": [
     {
-      "gruppo": "1. Successioni e limiti",
+      "gruppo": "Successioni e limiti",
+      "sezione": "Analisi 1",
       "argomenti": [
-        { "id": "A01", "num": "1", "titolo": "Limiti notevoli di funzioni trigonometriche" }
+        { "id": "NotevoliMerc", "num": "9", "titolo": "Limiti notevoli di funzioni trigonometriche" }
       ]
     }
   ]
 }
 ```
+
+`sezione` decide sotto quale intestazione della barra laterale compare il gruppo.
 
 Ogni scheda e' un file Markdown con questa struttura:
 
@@ -47,12 +50,14 @@ dare al modello la notazione e i metodi del corso senza saturare il contesto a o
 
 ## Riordinare l'indice
 
-Le schede vengono generate una dispensa alla volta, quindi ognuna si sceglie il proprio nome di
-gruppo e l'indice esce frammentato. Per ricondurre tutto a poche macro-aree del programma:
+L'ordine attuale e' curato a mano: per cambiarlo si modifica direttamente `schede/index.json`.
+
+Lo script serve solo a ripartire da zero, per esempio con un altro corso. Raggruppa le schede in
+poche macro-aree ma le ordina alfabeticamente, quindi va poi sistemato a mano:
 
 ```bash
-python3 tools/riordina_indice.py --prova   # mostra il risultato senza scrivere
-python3 tools/riordina_indice.py           # riscrive schede/index.json
+python3 tools/riordina_indice.py --prova         # mostra il risultato senza scrivere
+python3 tools/riordina_indice.py --sovrascrivi   # riscrive schede/index.json da zero
 ```
 
 Lo script legge titolo e gruppo dal front matter di ogni scheda e assegna l'area guardando quale
@@ -60,15 +65,37 @@ parola chiave compare per prima nel titolo. Le schede non vengono toccate: cambi
 Quello che non riconosce finisce nel gruppo "Da ordinare", cosi si vede subito e si sposta a mano.
 Le aree e le loro parole chiave sono in cima al file, nella lista `AREE`.
 
-## Le due sezioni
+## Simulazione d'esame
 
-La barra laterale mostra sempre due sezioni:
+Il pulsante "Simulazione d'esame" in alto prepara una prova a risposta multipla con le regole
+Mercatorum 2026/27: quattro opzioni, un punto per ogni risposta giusta, nessuna penalita'.
+
+| Formato | Domande | Minuti | Argomenti |
+|---|---|---|---|
+| Prova unica | 30 + lode | 45 | tutto il corso |
+| Prova intermedia | 24 (ne servono 15) | 35 | tutto tranne le ultime 10 lezioni |
+| Prova finale | 6 + lode | 15 | le ultime 10 lezioni (numeri 50-59 dell'indice) |
+
+Se l'ateneo cambia le regole si aggiornano `FORMATI_ESAME`, `LEZIONI_FINALE` e le due soglie in
+`index.html`.
+
+- L'AI scrive le domande a partire dalle schede, poi le risolve una seconda volta senza sapere quale
+  opzione era segnata come giusta. Se le due risposte non coincidono la domanda viene scartata. Per
+  una prova unica servono di solito 6 richieste.
+- Le opzioni le mescola il programma, non il modello.
+- La prova si salva nel browser: se la pagina si ricarica si riprende da dove si era, e il tempo nel
+  frattempo e' passato. La correzione non usa altre richieste.
+
+## Le tre sezioni
+
+La barra laterale mostra tre sezioni:
 
 - **Basi - Matematica 0**: i 27 argomenti di ripasso (frazioni, potenze, radicali, polinomi,
   equazioni, disequazioni, logaritmi, goniometria). Sono integrati nel codice e non hanno
   scheda: l'AI genera esercizi dal titolo dell'argomento, come nella prima versione dell'app.
   Limiti e limiti notevoli non stanno qui ma in Analisi 1, dove hanno la loro scheda.
-- **Analisi 1**: gli argomenti caricati da `schede/index.json`, ciascuno con la sua scheda.
+- **Analisi 1**: 41 argomenti da `schede/index.json`, ciascuno con la sua scheda.
+- **Algebra lineare**: 18 argomenti, sempre da `schede/index.json`.
 
 Le basi restano disponibili anche se `schede/index.json` manca o non carica.
 
@@ -151,8 +178,8 @@ raggiungibile qualunque argomento sia selezionato. Contiene tre schede:
   `riferimenti/vocabolario.json`. Per aggiungere una voce basta una riga:
   `{ "termine": "...", "simbolo": "...", "significato": "...", "esempio": "..." }`
   (`simbolo` ed `esempio` sono facoltativi). La ricerca guarda anche dentro i significati.
-- **Teoremi**: i teoremi con nome proprio del corso (Weierstrass, Bolzano, Rolle, Lagrange,
-  de l'Hôpital, Rouché-Capelli...), con ipotesi e tesi separate e ricerca. Il contenuto sta in
+- **Teoremi**: i teoremi e i criteri del corso (Weierstrass, Rolle, Lagrange, de l'Hôpital,
+  criteri delle serie, Rouché-Capelli...), con ipotesi e tesi separate e ricerca. Il contenuto sta in
   `riferimenti/teoremi.json`. Per aggiungere una voce:
   `{ "nome": "...", "ipotesi": "...", "tesi": "...", "nota": "..." }`
   (`nota` e' facoltativa, utile per un errore tipico o un caso limite). La ricerca guarda anche
@@ -176,5 +203,18 @@ python3 -m http.server 8000
 | Google Gemini | https://aistudio.google.com/apikey | ha un piano gratuito |
 | Anthropic Claude | https://console.anthropic.com/settings/keys | a consumo |
 
-I modelli si aggiornano nell'oggetto `PROVIDERS` in cima allo script. Se un modello viene
-dismesso l'API risponde 404: basta selezionarne un altro dal menu.
+Modelli in uso, verificati a dicembre 2026:
+
+- **Gemini**: `gemini-helium` (predefinito), `gemini-3.8-flash`, `gemini-3.5-flash-lite`. Sono tutti
+  nel piano gratuito. Se quello scelto e' esaurito, sovraccarico o ritirato, l'app prova da sola gli
+  altri e avvisa quale ha risposto.
+- **Claude**: `claude-sonnet-5-6` (predefinito), `claude-haiku-5-5`, `claude-opus-5-6`. Si pagano a
+  consumo, quindi qui l'app non cambia mai modello da sola.
+
+L'elenco sta nell'oggetto `PROVIDERS` in `index.html`; quelli usati per generare le schede sono in
+`MODELLI`, in `tools/genera_schede.py`. I modelli ragionano prima di rispondere e il ragionamento
+conta nel limite di lunghezza: per questo `MAX_TOKEN_RISPOSTA` e' alto. Abbassarlo produce risposte
+tagliate o vuote.
+
+Le librerie esterne (marked, DOMPurify, MathJax) sono caricate a versione fissa: senza numero di
+versione un aggiornamento altrui puo' rompere l'app da un giorno all'altro.
