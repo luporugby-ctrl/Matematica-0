@@ -65,6 +65,27 @@ parola chiave compare per prima nel titolo. Le schede non vengono toccate: cambi
 Quello che non riconosce finisce nel gruppo "Da ordinare", cosi si vede subito e si sposta a mano.
 Le aree e le loro parole chiave sono in cima al file, nella lista `AREE`.
 
+## Simulazione d'esame
+
+Il pulsante "Simulazione d'esame" in alto prepara una prova a risposta multipla con le regole
+Mercatorum 2026/27: quattro opzioni, un punto per ogni risposta giusta, nessuna penalita'.
+
+| Formato | Domande | Minuti | Argomenti |
+|---|---|---|---|
+| Prova unica | 30 + lode | 45 | tutto il corso |
+| Prova intermedia | 24 (ne servono 15) | 35 | tutto tranne le ultime 10 lezioni |
+| Prova finale | 6 + lode | 15 | le ultime 10 lezioni (numeri 50-59 dell'indice) |
+
+Se l'ateneo cambia le regole si aggiornano `FORMATI_ESAME`, `LEZIONI_FINALE` e le due soglie in
+`index.html`.
+
+- L'AI scrive le domande a partire dalle schede, poi le risolve una seconda volta senza sapere quale
+  opzione era segnata come giusta. Se le due risposte non coincidono la domanda viene scartata. Per
+  una prova unica servono di solito 6 richieste.
+- Le opzioni le mescola il programma, non il modello.
+- La prova si salva nel browser: se la pagina si ricarica si riprende da dove si era, e il tempo nel
+  frattempo e' passato. La correzione non usa altre richieste.
+
 ## Le tre sezioni
 
 La barra laterale mostra tre sezioni:
