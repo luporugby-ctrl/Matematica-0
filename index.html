@@ -714,7 +714,10 @@ mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
 .revisione .segno{font-size:12px;font-weight:600;margin-bottom:2px}
 .e-giusta .segno{color:var(--visto)}
 .e-sbagliata .segno{color:var(--rossa)}
-.svolgimento{margin-top:13px;font-size:14px}
+.svolgimento{margin-top:15px;font-size:14px}
+.svolgimento ol{margin:7px 0 0}
+.svolgimento p{margin-bottom:.35rem}
+.svolgimento li:only-child{list-style:none;margin-left:-1.4rem}
 .prova-altre summary{cursor:pointer;font-size:13.5px;font-weight:600;color:var(--inchiostro);padding:6px 0}
 </style>
 </head>
@@ -3206,15 +3209,17 @@ COME DEVONO ESSERE
 - Quattro opzioni, una sola giusta. Le altre tre devono essere sbagliate senza ambiguita.
 - Circa meta di teoria (definizioni, ipotesi e tesi dei teoremi, quale affermazione e vera) e meta di calcolo, risolvibile a mano in un minuto e mezzo senza calcolatrice.
 - Le opzioni sbagliate sono gli errori che uno studente fa davvero, con forma e lunghezza simili a quella giusta.
+- La domanda sta in due righe, matrici e sistemi a parte. Ogni opzione sta in una riga e contiene una sola affermazione, non due unite da "e".
 - Mai "tutte le precedenti" o "nessuna delle precedenti", mai riferimenti alla lettera o alla posizione: l'ordine viene mescolato.
 - Due opzioni non possono essere lo stesso valore scritto in due modi.
-- Scrivi prima lo "svolgimento", risolvendo davvero il quesito, e solo dopo le opzioni.
-- In "perche" spiega in una o due frasi semplici perche quell'opzione e giusta, oppure quale errore porta a sceglierla.
+- Scrivi prima lo "svolgimento", risolvendo davvero il quesito, e solo dopo le opzioni. Dividilo in 2-5 passi: una sola idea per passo, frasi corte, parole semplici.
+- In "perche" parla allo studente con il tu, in una o due frasi semplici: perche quell'opzione e giusta, oppure dove sta l'errore se l'ha scelta. Quando l'opzione e un'affermazione generale sbagliata, mostra un controesempio con numeri piccoli.
 - Ogni quesito si capisce da solo e chiede una cosa diversa dagli altri.${taglio ? `\n- Altri quesiti sugli stessi argomenti li scrive un collega: tu concentrati su ${taglio}.` : ''}
 
 FORMATO
 Un elenco JSON. Formule in LaTeX tra $...$, con le barre raddoppiate (\\\\frac, \\\\sqrt). Niente a capo dentro i testi.
-[{"argomento":"id","domanda":"...","svolgimento":"...","opzioni":[{"testo":"...","giusta":true,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."}]}]`;
+Nella domanda e nello svolgimento matrici e sistemi vanno tra $$...$$, cosi stanno su una riga propria.
+[{"argomento":"id","domanda":"...","svolgimento":["primo passo","secondo passo"],"opzioni":[{"testo":"...","giusta":true,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."},{"testo":"...","giusta":false,"perche":"..."}]}]`;
         }
 
         function promptControllo(domande, schede) {
@@ -3261,7 +3266,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
         // Un "\n" scritto prima di una lettera sopravvive alla lettura del JSON: fuori dalle
         // formule e un a capo, dentro potrebbe essere \neq e non si tocca.
         function pulisciTesto(t) {
-            return String(t == null ? '' : t).split(/(\$[^$]*\$)/)
+            return String(t == null ? '' : t).split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/)
                 .map((p, i) => i % 2 ? p : p.replace(/\\n/g, '\n')).join('').trim();
         }
 
@@ -3284,7 +3289,8 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
             if (!inRegola) return null;
             return {
                 argomento: argomento.id, titolo: argomento.titolo, domanda: domanda,
-                svolgimento: pulisciTesto(voce.svolgimento), opzioni: mescola(opzioni)
+                svolgimento: [].concat(voce.svolgimento || []).map(pulisciTesto).filter(Boolean),
+                opzioni: mescola(opzioni)
             };
         }
 
@@ -3708,6 +3714,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
 
         function cartaRevisione(i) {
             const d = esame.domande[i], data = esame.risposte[i];
+            const passi = [].concat(d.svolgimento || []).map(p => `<li>${renderMarkdownConMatematica(p)}</li>`).join('');
             const opzioni = d.opzioni.map((o, k) => {
                 const segno = o.giusta ? (k === data ? 'La tua risposta, giusta' : 'La risposta giusta') : k === data ? 'La tua risposta' : '';
                 return `<div class="opzione ${o.giusta ? 'e-giusta' : k === data ? 'e-sbagliata' : ''}">
@@ -3719,7 +3726,7 @@ Rispondi con un elenco JSON: [{"n":1,"risposta":"B"},{"n":2,"risposta":"X"}]`;
                 <span class="etichetta">Domanda ${i + 1} · ${esc(titoloPiano(d.titolo))}${data === null ? ' · senza risposta' : ''}</span>
                 <div class="prova-domanda" style="margin-top:9px">${renderMarkdownConMatematica(d.domanda)}</div>
                 <div class="opzioni">${opzioni}</div>
-                ${d.svolgimento ? `<div class="svolgimento"><b>Come si risolve.</b> ${renderMarkdownConMatematica(d.svolgimento, true)}</div>` : ''}
+                ${passi ? `<div class="svolgimento"><b>Come si risolve</b><ol>${passi}</ol></div>` : ''}
             </div>`;
         }
 
