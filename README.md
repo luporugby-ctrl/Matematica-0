@@ -82,6 +82,9 @@ Se l'ateneo cambia le regole si aggiornano `FORMATI_ESAME`, `LEZIONI_FINALE` e l
 - L'AI scrive le domande a partire dalle schede, poi le risolve una seconda volta senza sapere quale
   opzione era segnata come giusta. Se le due risposte non coincidono la domanda viene scartata. Per
   una prova unica servono di solito 6 richieste.
+- Lo stile imita i test di preparazione della piattaforma: un oggetto preciso, poi "Allora" e quattro
+  opzioni brevi. Si regola in `STILE_ESAME`. Li' dentro vanno solo esempi inventati: i quesiti veri
+  della piattaforma non si copiano in un repo pubblico.
 - Le opzioni le mescola il programma, non il modello.
 - La prova si salva nel browser: se la pagina si ricarica si riprende da dove si era, e il tempo nel
   frattempo e' passato. La correzione non usa altre richieste.

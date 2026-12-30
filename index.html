@@ -3190,10 +3190,21 @@ Rispondi soltanto con l'elenco JSON richiesto, senza testo prima o dopo.`;
 
         // Quando gli argomenti sono pochi lo stesso finisce in piu lotti: un taglio diverso evita doppioni.
         const TAGLI = [
-            'le definizioni, le ipotesi e le tesi dei teoremi',
-            'i calcoli brevi',
-            'gli errori tipici, i controesempi e i casi particolari'
+            'i calcoli con quattro risultati possibili',
+            "le proprieta di un oggetto preciso (parita, limitatezza, continuita, rango, compatibilita...)",
+            'i casi particolari, dove si applica la regola sbagliata piu facilmente'
         ];
+
+        // Lo stile dei test di preparazione della piattaforma: quasi sempre un oggetto preciso e poi
+        // "Allora". Gli esempi sono inventati: i quesiti veri non vanno copiati in un repo pubblico.
+        const STILE_ESAME = `
+- Quasi tutti partono da un oggetto preciso (una funzione, un limite, un integrale, una serie, una matrice, un sistema) e chiedono cosa ne segue: "Si consideri ... Allora". Prendi spunto dalle "Tipologie di esercizio da generare" di ogni scheda.
+- Le opzioni sono brevissime: quattro risultati, oppure quattro proprieta dell'oggetto. Tra i risultati ci puo stare anche "non e integrabile", "il limite non esiste", "il sistema non e compatibile".
+- Esempi di forma, da non riusare (la prima opzione e quella giusta):
+  Si consideri la funzione $f(x)=\\log(x^2+1)$. Allora | $f$ è pari | $f$ è invertibile | $f$ è limitata superiormente | il dominio di $f$ è $(0,+\\infty)$
+  Si consideri l'integrale $\\int_0^1 x e^{x^2}\\,dx$. Allora | vale $\\frac{e-1}{2}$ | vale $e-1$ | vale $\\frac{e}{2}$ | la funzione non è integrabile in $[0,1]$
+  Si consideri la matrice $$A=\\begin{pmatrix}1&2\\\\2&4\\end{pmatrix}$$ Allora | il rango di $A$ è $1$ | $A$ è invertibile | $\\det(A)=8$ | le righe di $A$ sono linearmente indipendenti
+- Trasformazioni elementari: $(i,j)$ e lo scambio di due righe, $(i,j;k)$ somma alla riga $i$ la riga $j$ moltiplicata per $k$. Non chiamarle di prima o seconda specie: le schede non usano gli stessi nomi.`;
 
         async function schedeDelLotto(lotto) {
             const unici = [...new Map(lotto.map(a => [a.id, a])).values()];
@@ -3207,7 +3218,7 @@ ${lotto.map((a, i) => `${i + 1}. id "${a.id}": ${a.titolo}`).join('\n')}
 ${schede}
 COME DEVONO ESSERE
 - Quattro opzioni, una sola giusta. Le altre tre devono essere sbagliate senza ambiguita.
-- Circa meta di teoria (definizioni, ipotesi e tesi dei teoremi, quale affermazione e vera) e meta di calcolo, risolvibile a mano in un minuto e mezzo senza calcolatrice.
+- Si risolvono a mano in un minuto e mezzo, senza calcolatrice. Di teoria pura (una definizione, l'enunciato di un teorema) al massimo ${Math.ceil(lotto.length / 5)} su ${lotto.length}.${STILE_ESAME}
 - Le opzioni sbagliate sono gli errori che uno studente fa davvero, con forma e lunghezza simili a quella giusta.
 - La domanda sta in due righe, matrici e sistemi a parte. Ogni opzione sta in una riga e contiene una sola affermazione, non due unite da "e".
 - Mai "tutte le precedenti" o "nessuna delle precedenti", mai riferimenti alla lettera o alla posizione: l'ordine viene mescolato.
